@@ -1,0 +1,7 @@
+.angular
+dist
+node_modules
+PROJECT_SPEC.md
+plint-logo-pack
+public/brand
+package-lock.json
