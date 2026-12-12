@@ -23,6 +23,13 @@
 @layer base {
   :root {
     color-scheme: light;
+    --header-height: 4.5rem;
+  }
+
+  @media (min-width: 48rem) {
+    :root {
+      --header-height: 5rem;
+    }
   }
 
   *,
@@ -77,6 +84,14 @@
   ::selection {
     background-color: var(--color-gold);
     color: var(--color-navy);
+  }
+
+  section[id] {
+    scroll-margin-top: var(--header-height);
+  }
+
+  #main-content:focus {
+    outline: none;
   }
 
   @media (prefers-reduced-motion: reduce) {

@@ -1,0 +1,59 @@
+<button
+  #menuButton
+  type="button"
+  class="menu-button"
+  aria-controls="site-menu"
+  [attr.aria-expanded]="open()"
+  (click)="toggle()"
+>
+  <span>Menu</span>
+  @if (open()) {
+    <svg
+      class="menu-button__icon"
+      viewBox="0 0 24 24"
+      width="20"
+      height="20"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      aria-hidden="true"
+    >
+      <path d="M6 6l12 12M18 6L6 18" />
+    </svg>
+  } @else {
+    <svg
+      class="menu-button__icon"
+      viewBox="0 0 24 24"
+      width="20"
+      height="20"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      aria-hidden="true"
+    >
+      <path d="M4 7h16M4 12h16M4 17h16" />
+    </svg>
+  }
+</button>
+
+@if (open()) {
+  <div #menuPanel id="site-menu" class="menu-panel">
+    <nav class="menu-panel__inner" aria-label="Mobile">
+      <ul class="menu-panel__list">
+        @for (item of navItems; track item.id) {
+          <li>
+            <a
+              class="menu-panel__link"
+              [class.is-active]="activeSection() === item.id"
+              [href]="'#' + item.id"
+              [attr.aria-current]="activeSection() === item.id ? 'location' : null"
+              (click)="close(true)"
+            >
+              {{ item.label }}
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+  </div>
+}

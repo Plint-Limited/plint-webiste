@@ -1,0 +1,35 @@
+<header #header class="site-header" [class.is-scrolled]="scrolled()">
+  <div class="container-site site-header__bar">
+    <a class="site-header__logo" href="#home">
+      <picture>
+        <source srcset="/brand/plint-logo-horizontal.webp" type="image/webp" />
+        <img src="/brand/plint-logo-horizontal.png" alt="PLINT LIMITED" width="1022" height="407" />
+      </picture>
+    </a>
+
+    <nav #nav class="site-header__nav" aria-label="Primary">
+      <ul class="site-header__list">
+        @for (item of navItems; track item.id) {
+          <li class="site-header__item">
+            <a
+              #navLink
+              class="site-header__link"
+              [class.is-active]="activeSection() === item.id"
+              [href]="'#' + item.id"
+              [attr.aria-current]="activeSection() === item.id ? 'location' : null"
+            >
+              {{ item.label }}
+            </a>
+          </li>
+        }
+      </ul>
+      <span
+        class="site-header__indicator"
+        aria-hidden="true"
+        [style.transform]="indicatorTransform()"
+      ></span>
+    </nav>
+
+    <app-mobile-menu />
+  </div>
+</header>

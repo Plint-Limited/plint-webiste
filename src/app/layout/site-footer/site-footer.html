@@ -1,0 +1,41 @@
+<footer class="surface-navy bg-navy text-white">
+  <div class="container-site py-8 md:py-10">
+    <div class="flex flex-col gap-5 md:flex-row md:items-start md:justify-between md:gap-8">
+      <div class="flex flex-col items-start gap-3">
+        <div class="bg-stone p-2">
+          <picture>
+            <source srcset="/brand/plint-logo-horizontal.webp" type="image/webp" />
+            <img
+              class="block h-4 w-auto"
+              src="/brand/plint-logo-horizontal.png"
+              alt="PLINT LIMITED"
+              width="1022"
+              height="407"
+            />
+          </picture>
+        </div>
+
+        <p class="text-small font-medium tracking-[0.18em]">{{ siteConfig.slogan }}</p>
+      </div>
+
+      <a
+        class="text-body text-white underline decoration-gold decoration-1 underline-offset-4 transition-colors hover:text-gold"
+        [href]="'mailto:' + siteConfig.email"
+        >{{ siteConfig.email }}</a
+      >
+    </div>
+
+    <div
+      class="mt-6 flex flex-col gap-3 border-t border-white/15 pt-4 md:mt-8 md:flex-row md:items-center md:justify-between"
+    >
+      <p class="text-small text-white/70">
+        © {{ year }} {{ siteConfig.companyName }}. RC {{ siteConfig.rcNumber }}.
+      </p>
+
+      <div class="flex flex-wrap gap-2">
+        <app-legal-dialog [doc]="privacyPolicy" triggerLabel="Privacy Policy" />
+        <app-legal-dialog [doc]="termsOfUse" triggerLabel="Terms of Use" />
+      </div>
+    </div>
+  </div>
+</footer>
