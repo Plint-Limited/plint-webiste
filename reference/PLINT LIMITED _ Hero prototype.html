@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PLINT LIMITED | Hero prototype</title>
+<meta name="claude:search" content="Hero prototype for PLINT LIMITED, a Nigerian software company. A dark navy and gold landing screen with an interactive isometric stack of four layers (infrastructure, data, services, interface) built from the company’s plinth logo. Similar to modern software studio homepages.">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#07111B;--panel:#0C1A28;--line:rgba(255,255,255,.1);--text:#E8EDF2;--muted:#9AA8B6;--gold:#C6A45C;
+--t:#1B2F45;--l:#0F1F30;--r:#172B40;--e:rgba(255,255,255,.14);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--navy);color-scheme:dark}
+body{margin:0;background:var(--navy);color:var(--text);font:400 1.0625rem/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:30}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(7,17,27,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{max-width:1240px;margin:0 auto;padding:0 28px;height:72px;display:flex;align-items:center;gap:40px}
+.brand{display:flex;align-items:center;gap:12px;font:800 1.25rem/1 Manrope,sans-serif;letter-spacing:.02em}
+.brand small{display:block;font:600 .62rem/1 Manrope,sans-serif;letter-spacing:.42em;color:var(--muted);margin-top:5px}
+.brand svg{width:44px;height:38px}
+nav{margin-left:auto;display:flex;gap:34px;font:500 .95rem Inter,sans-serif;color:var(--muted)}
+nav a{padding:6px 0;border-bottom:2px solid transparent;transition:color .15s,border-color .2s}
+nav a:hover{color:var(--text);border-color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:12px;font:700 .95rem Manrope,sans-serif;border:1px solid var(--gold);transition:background .15s,color .15s,border-color .15s}
+.btn.p{background:var(--gold);color:var(--navy)}
+.btn.p:hover{background:#D9BC7C;border-color:#D9BC7C}
+.btn.s{color:var(--text);border-color:rgba(255,255,255,.28)}
+.btn.s:hover{border-color:var(--gold);color:var(--gold)}
+header .btn{min-height:40px;padding:0 18px}
+.hero{position:relative;max-width:1240px;margin:0 auto;padding:56px 28px 72px;display:grid;grid-template-columns:1.02fr .98fr;gap:32px;align-items:center;min-height:calc(100svh - 72px)}
+.grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:72px 72px;opacity:.35;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 70% 45%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 70% 60% at 70% 45%,#000 20%,transparent 75%)}
+.copy{position:relative}
+h1{font:800 clamp(2.6rem,5.4vw,4.9rem)/1.04 Manrope,sans-serif;letter-spacing:-.03em;margin:0 0 26px;max-width:12.5ch;text-wrap:balance}
+.lede{max-width:48ch;color:var(--muted);font-size:1.1875rem;margin:0 0 38px}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.in-copy{animation:up .8s cubic-bezier(.2,.7,.2,1) both}
+.in-copy.d1{animation-delay:.1s}.in-copy.d2{animation-delay:.2s}.in-copy.d3{animation-delay:.3s}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.stage{position:relative}
+.glow{position:absolute;inset:-10% -5%;background:radial-gradient(closest-side,rgba(198,164,92,.13),transparent);pointer-events:none}
+svg.stack{position:relative;width:100%;height:auto;display:block;overflow:visible}
+.in{animation:drop .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*.16s + .25s)}
+@keyframes drop{from{opacity:0;transform:translateY(-44px)}to{opacity:1;transform:none}}
+.par{transform:translateX(calc(var(--px,0)*var(--k)*1px));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.tier{cursor:pointer;transition:opacity .3s,filter .3s;outline:none}
+.tier polygon{stroke:var(--e);stroke-width:1;stroke-linejoin:round;transition:fill .3s}
+.tier .t{fill:var(--t)}.tier .l{fill:var(--l)}.tier .r{fill:var(--r)}
+svg[data-on] .tier:not(.on){opacity:.5}
+.tier.on .t{fill:url(#gold)}.tier.on .l{fill:#7A6330}.tier.on .r{fill:#A08443}
+.tier.on{filter:drop-shadow(0 0 22px rgba(198,164,92,.3))}
+.tier:focus-visible polygon.t{stroke:var(--gold);stroke-width:2}
+.lead{stroke:rgba(255,255,255,.22);stroke-width:1;stroke-dasharray:2 4}
+.tier.on .lead{stroke:var(--gold);stroke-dasharray:none}
+.lab{font:700 17px Manrope,sans-serif;fill:var(--muted);transition:fill .3s}
+.tier.on .lab{fill:#fff}
+.cap{position:relative;min-height:96px;margin-top:8px;max-width:46ch}
+.cap h2{font:700 1.15rem Manrope,sans-serif;margin:0 0 6px;color:var(--gold)}
+.cap p{margin:0;color:var(--muted);font-size:1rem}
+.cap>*{transition:opacity .25s}
+.stackrow{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel)}
+.stackrow ul{max-width:1240px;margin:0 auto;padding:22px 28px;list-style:none;display:flex;flex-wrap:wrap;gap:12px 44px;align-items:center;color:var(--muted);font:600 .95rem Manrope,sans-serif}
+.stackrow li:first-child{color:var(--text)}
+.menu{display:none;width:44px;height:44px;margin-left:8px;border:1px solid var(--line);border-radius:12px;background:transparent;cursor:pointer;padding:0}
+.menu span{display:block;width:18px;height:2px;background:var(--text);margin:4px auto;transition:transform .2s}
+.menu[aria-expanded=true] span:nth-child(1){transform:translateY(3px) rotate(45deg)}
+.menu[aria-expanded=true] span:nth-child(2){transform:translateY(-3px) rotate(-45deg)}
+.mob{display:none}
+.chips{display:none;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chips button{min-height:40px;padding:0 16px;font:700 .9rem Manrope,sans-serif;color:var(--muted);background:transparent;border:1px solid rgba(255,255,255,.22);border-radius:12px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.chips button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+@media(max-width:900px){
+.bar{gap:12px;padding:0 20px}
+header .btn{margin-left:auto}
+.menu{display:block}
+nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;margin:0;padding:6px 20px 18px;background:var(--navy);border-bottom:1px solid var(--line)}
+header.open nav{display:flex}
+nav a{padding:15px 0;border-bottom:1px solid var(--line)}
+.mob{display:block;color:var(--gold)}
+.hero{grid-template-columns:1fr;padding:36px 20px 56px;min-height:0;gap:20px}
+.lead,.lab{display:none}
+.chips{display:flex}
+.stackrow ul{padding:18px 20px;gap:10px 28px}}
+@media(max-width:520px){header .btn{display:none}.menu{margin-left:auto}.cta .btn{flex:1 1 100%}.lede{font-size:1.0625rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="#top" aria-label="PLINT LIMITED home"><svg id="mark" viewBox="0 0 64 54" aria-hidden="true"></svg><span>PLINT<small>LIMITED</small></span></a>
+    <nav id="mnav" aria-label="Primary"><a href="#services">Services</a><a href="#process">How we work</a><a href="#about">About</a><a href="#contact">Contact</a><a class="mob" href="#contact">Start a project</a></nav>
+    <a class="btn p" href="#contact">Start a project</a>
+    <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><span></span><span></span></button>
+  </div>
+</header>
+<main id="top">
+  <section class="hero" aria-labelledby="h1">
+    <div class="grid" aria-hidden="true"></div>
+    <div class="copy">
+      <h1 id="h1" class="in-copy">We build the foundations software runs on.</h1>
+      <p class="lede in-copy d1">PLINT designs and engineers web, mobile and cloud software for organisations that need it to work on day one and keep working as they grow.</p>
+      <div class="cta in-copy d2"><a class="btn p" href="#contact">Start a project</a><a class="btn s" href="#process">How we work</a></div>
+    </div>
+    <div class="stage" id="stage">
+      <div class="glow" aria-hidden="true"></div>
+      <svg class="stack" id="stack" viewBox="0 185 700 380" role="group" aria-label="The four layers of a software product, from infrastructure at the base to the interface on top">
+        <defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6CF98"/><stop offset="1" stop-color="#C6A45C"/></linearGradient></defs>
+        <g id="tiers"></g>
+      </svg>
+      <div class="chips" id="chips" role="group" aria-label="Choose a layer"></div>
+      <div class="cap" aria-live="polite"><h2 id="capT"></h2><p id="capD"></p></div>
+    </div>
+  </section>
+  <div class="stackrow"><ul aria-label="Technologies we work with"><li>Our toolkit</li><li>Angular</li><li>.NET</li><li>Python</li><li>PostgreSQL</li><li>React Native</li><li>Docker</li><li>Cloudflare</li></ul></div>
+</main>
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const P=(cx,cy,x,y,z)=>[cx+(x-y)*.866,cy+(x+y)*.5-z];
+const pts=a=>a.map(p=>p.map(n=>n.toFixed(1)).join(',')).join(' ');
+function slab(cx,cy,a,zb,h){const zt=zb+h,p=(x,y,z)=>P(cx,cy,x,y,z);
+ return `<polygon class="r" points="${pts([p(a,a,zt),p(a,-a,zt),p(a,-a,zb),p(a,a,zb)])}"/><polygon class="l" points="${pts([p(-a,a,zt),p(a,a,zt),p(a,a,zb),p(-a,a,zb)])}"/><polygon class="t" points="${pts([p(-a,-a,zt),p(a,-a,zt),p(a,a,zt),p(-a,a,zt)])}"/>`}
+const tiers=[
+ {n:'Infrastructure',a:104,d:'Cloud environments, networks and delivery pipelines that stay up, scale cleanly and deploy without drama.'},
+ {n:'Data',a:82,d:'Databases, integrations and reporting designed for accuracy, speed and clear ownership.'},
+ {n:'Services',a:60,d:'The APIs and business logic at the core of your product, built to be tested, secured and extended.'},
+ {n:'Interface',a:38,d:'Web and mobile experiences that are fast, accessible and a pleasure to use.'}];
+const cx=210,cy=440,step=58,h=24;
+$('#tiers').innerHTML=tiers.map((t,i)=>{const zb=i*step,ly=cy-zb-h/2,bx=cx+1.732*t.a;
+ return `<g class="in" style="--i:${i}"><g class="par" style="--k:${(i+1)*2.4}"><g class="tier" data-i="${i}" tabindex="0" role="button" aria-label="${t.n}. ${t.d}">${slab(cx,cy,t.a,zb,h)}<line class="lead" x1="${bx+14}" y1="${ly}" x2="468" y2="${ly}"/><text class="lab" x="484" y="${ly+6}">${t.n}</text></g></g></g>`}).join('');
+// header mark: small stepped emblem
+const m=[{a:17,c:''},{a:12,c:'g'},{a:7,c:''}];
+$('#mark').innerHTML=m.map((t,i)=>`<g class="${t.c}" style="--t:${t.c?'#E0C685':'#22384F'};--l:${t.c?'#8B7239':'#0F1F30'};--r:${t.c?'#B39549':'#182C41'}">${slab(32,35,t.a,i*10,6).replace(/class="(\w)"/g,'class="$1" style="fill:var(--$1);stroke:rgba(255,255,255,.18);stroke-width:.6"')}</g>`).join('');
+const svg=$('#stack'),els=[...document.querySelectorAll('.tier')],T=$('#capT'),D=$('#capD');
+let cur=-1,timer=null,paused=false;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function on(i){cur=i;svg.dataset.on='1';els.forEach((e,k)=>e.classList.toggle('on',k===i));chips.forEach((c,k)=>c.setAttribute('aria-pressed',k===i));
+ T.style.opacity=D.style.opacity=0;setTimeout(()=>{T.textContent=tiers[i].n;D.textContent=tiers[i].d;T.style.opacity=D.style.opacity=1},reduce?0:140)}
+function start(){if(reduce||timer)return;timer=setInterval(()=>{if(!paused)on((cur+1)%tiers.length)},3400)}
+els.forEach((e,i)=>{const go=()=>{paused=true;on(i)},leave=()=>{paused=false};
+ e.addEventListener('pointerenter',go);e.addEventListener('focus',go);e.addEventListener('click',go);
+ e.addEventListener('pointerleave',leave);e.addEventListener('blur',leave);
+ e.addEventListener('keydown',ev=>{if(ev.key==='ArrowUp'||ev.key==='ArrowRight')els[(i+1)%4].focus();if(ev.key==='ArrowDown'||ev.key==='ArrowLeft')els[(i+3)%4].focus()})});
+const chipBox=$('#chips');
+chipBox.innerHTML=tiers.map((t,i)=>`<button type="button" aria-pressed="false">${t.n}</button>`).join('');
+const chips=[...chipBox.children];
+chips.forEach((c,i)=>c.addEventListener('click',()=>{paused=true;on(i)}));
+const mq=matchMedia('(max-width:900px)');
+const fit=()=>svg.setAttribute('viewBox',mq.matches?'10 185 400 380':'0 185 700 380');
+fit();
+const hd=document.querySelector('header'),mb=$('#menu');
+const closeMenu=()=>{hd.classList.remove('open');mb.setAttribute('aria-expanded','false')};
+mb.addEventListener('click',()=>{const o=hd.classList.toggle('open');mb.setAttribute('aria-expanded',String(o))});
+document.querySelectorAll('#mnav a').forEach(a=>a.addEventListener('click',closeMenu));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&hd.classList.contains('open')){closeMenu();mb.focus()}});
+mq.addEventListener('change',()=>{fit();closeMenu()});
+setTimeout(()=>{on(0);start()},reduce?0:1500);
+if(!reduce)$('#stage').addEventListener('pointermove',e=>{const r=e.currentTarget.getBoundingClientRect();svg.style.setProperty('--px',((e.clientX-r.left)/r.width*2-1).toFixed(2))});
+$('#stage').addEventListener('pointerleave',()=>svg.style.setProperty('--px',0));
+})();
+</script>
+</body>
+</html>

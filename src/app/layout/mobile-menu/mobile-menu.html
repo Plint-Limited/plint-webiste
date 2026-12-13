@@ -1,59 +1,40 @@
 <button
-  #menuButton
-  type="button"
   class="menu-button"
-  aria-controls="site-menu"
+  type="button"
+  #menuButton
   [attr.aria-expanded]="open()"
+  [attr.aria-label]="open() ? 'Close menu' : 'Menu'"
+  aria-controls="mobile-menu"
   (click)="toggle()"
 >
-  <span>Menu</span>
-  @if (open()) {
-    <svg
-      class="menu-button__icon"
-      viewBox="0 0 24 24"
-      width="20"
-      height="20"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="1.5"
-      aria-hidden="true"
-    >
-      <path d="M6 6l12 12M18 6L6 18" />
-    </svg>
-  } @else {
-    <svg
-      class="menu-button__icon"
-      viewBox="0 0 24 24"
-      width="20"
-      height="20"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="1.5"
-      aria-hidden="true"
-    >
-      <path d="M4 7h16M4 12h16M4 17h16" />
-    </svg>
-  }
+  <span></span>
+  <span></span>
 </button>
 
-@if (open()) {
-  <div #menuPanel id="site-menu" class="menu-panel">
-    <nav class="menu-panel__inner" aria-label="Mobile">
-      <ul class="menu-panel__list">
-        @for (item of navItems; track item.id) {
-          <li>
+<div class="menu-panel" id="mobile-menu" [hidden]="!open()">
+  <nav class="menu-panel__nav" aria-label="Primary">
+    <ul class="menu-panel__list">
+      @for (item of navItems; track item.label) {
+        <li>
+          @if (item.fragment) {
             <a
               class="menu-panel__link"
-              [class.is-active]="activeSection() === item.id"
-              [href]="'#' + item.id"
-              [attr.aria-current]="activeSection() === item.id ? 'location' : null"
-              (click)="close(true)"
+              [routerLink]="item.path"
+              [fragment]="item.fragment"
+              (click)="close(false)"
             >
               {{ item.label }}
             </a>
-          </li>
-        }
-      </ul>
-    </nav>
-  </div>
-}
+          } @else {
+            <a class="menu-panel__link" [routerLink]="item.path" (click)="close(false)">
+              {{ item.label }}
+            </a>
+          }
+        </li>
+      }
+    </ul>
+    <a class="menu-panel__cta" [routerLink]="action.path" (click)="close(false)">
+      {{ action.label }}
+    </a>
+  </nav>
+</div>

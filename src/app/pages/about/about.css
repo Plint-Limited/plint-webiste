@@ -1,0 +1,240 @@
+:host {
+  display: block;
+}
+
+.about-intro {
+  padding-block: clamp(3rem, 7vw, 6rem) var(--spacing-section);
+}
+
+.about-intro__title {
+  max-width: 12ch;
+  font-size: var(--text-display);
+  line-height: var(--text-display--line-height);
+  letter-spacing: var(--text-display--letter-spacing);
+  font-weight: var(--text-display--font-weight);
+}
+
+.about-intro__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding-top: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid var(--color-line);
+}
+
+.about-intro__story {
+  max-width: 56ch;
+  color: var(--color-muted);
+}
+
+.about-intro__lead {
+  max-width: 34ch;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.5vw, 2.05rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.38;
+}
+
+.about-pillars {
+  border-top: 1px solid var(--color-line);
+}
+
+.about-pillars__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.about-pillars__item {
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.about-pillars__item:first-child {
+  padding-right: clamp(2rem, 5vw, 5rem);
+}
+
+.about-pillars__item:last-child {
+  padding-left: clamp(2rem, 5vw, 5rem);
+  border-left: 1px solid var(--color-line);
+}
+
+.about-pillars__body {
+  max-width: 52ch;
+  margin-top: 14px;
+  color: var(--color-muted);
+}
+
+.about-philosophy {
+  padding-block: clamp(4rem, 8vw, 7rem);
+  border-top: 1px solid var(--color-line);
+}
+
+.about-philosophy__statement {
+  max-width: 33ch;
+  margin-left: auto;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3vw, 2.6rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+
+.about-values {
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+  border-top: 1px solid var(--color-line);
+}
+
+.values {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(2rem, 6vw, 6rem);
+  margin: 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.value {
+  padding-block: clamp(1.5rem, 2.5vw, 2rem);
+  border-top: 1px solid var(--color-line);
+}
+
+.value__body {
+  max-width: 46ch;
+  margin: 8px 0 0;
+  color: var(--color-muted);
+}
+
+.about-company {
+  padding-block: 0 var(--spacing-section);
+}
+
+.company-panel {
+  padding: clamp(2rem, 4vw, 3rem);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+  background-color: var(--color-panel);
+}
+
+.company-panel__heading {
+  margin-bottom: clamp(1.5rem, 3vw, 2rem);
+}
+
+.company-panel__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(2rem, 4vw, 4rem);
+  margin: 0;
+}
+
+.company-row {
+  padding-block: 16px;
+  border-top: 1px solid var(--color-line);
+}
+
+.company-row__label {
+  color: var(--color-muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.company-row__value {
+  margin: 6px 0 0;
+  color: var(--color-text);
+  line-height: 1.5;
+}
+
+.company-panel__link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--color-text);
+  text-decoration: underline;
+  text-decoration-color: var(--color-line-strong);
+  text-underline-offset: 3px;
+  transition: color 150ms var(--ease-plint);
+}
+
+.company-panel__link:hover {
+  color: var(--color-gold);
+}
+
+.about-signoff {
+  padding-block: clamp(2.5rem, 5vw, 4rem)
+    calc(clamp(3rem, 6vw, 5rem) + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--color-line);
+}
+
+.about-signoff__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.about-signoff__slogan {
+  color: var(--color-gold);
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  line-height: 1.6;
+}
+
+.about-signoff__closing {
+  color: var(--color-muted);
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+@media (max-width: 899px) {
+  .about-intro {
+    padding-bottom: clamp(2.5rem, 8vw, 4rem);
+  }
+
+  .about-intro__grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+  }
+
+  .about-intro__lead {
+    max-width: 36ch;
+  }
+
+  .about-philosophy__statement {
+    max-width: 100%;
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 519px) {
+  .about-pillars__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-pillars__item {
+    padding-block: 2rem;
+  }
+
+  .about-pillars__item:first-child {
+    padding-right: 0;
+  }
+
+  .about-pillars__item:last-child {
+    padding-left: 0;
+    border-top: 1px solid var(--color-line);
+    border-left: 0;
+  }
+
+  .values {
+    grid-template-columns: 1fr;
+  }
+
+  .company-panel__list {
+    grid-template-columns: 1fr;
+  }
+}

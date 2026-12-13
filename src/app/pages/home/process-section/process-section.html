@@ -1,0 +1,28 @@
+<section id="process" class="process section-space" aria-labelledby="process-heading">
+  <div class="container-site">
+    <app-section-heading headingId="process-heading" [heading]="copy.processHeading" />
+
+    <div class="process__track" #track>
+      <div class="process__line" #line aria-hidden="true">
+        <span class="process__line-fill" #lineFill></span>
+      </div>
+
+      <ol class="process__steps" plintReveal>
+        @for (step of steps; track step.number; let i = $index) {
+          <li
+            class="process__step"
+            [class.process__step--active]="activeStep() === i"
+            [attr.aria-current]="activeStep() === i ? 'step' : null"
+            plintRevealItem
+          >
+            <span class="process__marker" #marker aria-hidden="true">{{ step.number }}</span>
+            <div class="process__text">
+              <h3 class="process__name">{{ step.name }}</h3>
+              <p class="process__body">{{ step.description }}</p>
+            </div>
+          </li>
+        }
+      </ol>
+    </div>
+  </div>
+</section>

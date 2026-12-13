@@ -1,0 +1,73 @@
+:host {
+  display: inline-flex;
+}
+
+.brand {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 12px;
+}
+
+.mark {
+  display: block;
+  width: 44px;
+  height: auto;
+  aspect-ratio: 64 / 54;
+  flex: none;
+}
+
+.face {
+  stroke: var(--color-line);
+  stroke-width: 0.6;
+  stroke-linejoin: round;
+}
+
+.face--top {
+  fill: var(--color-slab-t);
+}
+
+.face--left {
+  fill: var(--color-slab-l);
+}
+
+.face--right {
+  fill: var(--color-slab-r);
+}
+
+.tier--gold .face--top {
+  fill: var(--color-gold-hi);
+}
+
+.tier--gold .face--left {
+  fill: var(--color-slab-gold-l);
+}
+
+.tier--gold .face--right {
+  fill: var(--color-slab-gold-r);
+}
+
+.wordmark {
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  transition: color var(--duration-fast) var(--ease-plint);
+}
+
+.brand:hover .wordmark,
+.brand:focus-visible .wordmark {
+  color: var(--color-gold);
+}
+
+.wordmark small {
+  display: block;
+  margin-top: 5px;
+  color: var(--color-muted);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.42em;
+  line-height: 1;
+}

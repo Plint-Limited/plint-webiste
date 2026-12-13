@@ -1,0 +1,35 @@
+<section class="services-index section-space" aria-labelledby="services-heading">
+  <div class="container-site">
+    <h1 id="services-heading" class="services-index__heading">{{ copy.heading }}</h1>
+
+    <ul class="services-list" plintReveal>
+      @for (service of services; track service.slug) {
+        <li class="services-list__item" plintRevealItem>
+          <a class="service-row" [routerLink]="['/services', service.slug]">
+            <div class="service-row__text">
+              <h2 class="service-row__name">{{ service.name }}</h2>
+              <p class="service-row__sentence">{{ service.cardSentence }}</p>
+            </div>
+
+            <div class="service-row__stack">
+              <app-layer-stack
+                [layers]="layers"
+                [label]="stackLabel(service)"
+                [highlighted]="service.layers"
+                [interactive]="false"
+                [compact]="true"
+              />
+            </div>
+
+            <span class="service-row__action">
+              {{ copy.viewLabel }}
+              <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path d="M3 9 H14 M10 5 L14 9 L10 13" />
+              </svg>
+            </span>
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

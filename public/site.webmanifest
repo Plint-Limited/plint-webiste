@@ -1,14 +1,14 @@
 {
   "name": "PLINT LIMITED",
   "short_name": "PLINT",
-  "description": "Official website of PLINT LIMITED, a Nigerian incorporated company building lasting possibilities through integrity, enterprise and responsible innovation.",
+  "description": "PLINT designs and engineers web, mobile and cloud software for organisations that need it to work on day one and keep working as they grow.",
   "lang": "en",
   "dir": "ltr",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "theme_color": "#07111B",
-  "background_color": "#FFFFFF",
+  "background_color": "#07111B",
   "icons": [
     {
       "src": "/brand/favicons/favicon-192.png",

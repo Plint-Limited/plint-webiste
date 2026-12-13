@@ -2,85 +2,47 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
-  ElementRef,
   afterNextRender,
-  computed,
   inject,
   signal,
-  viewChild,
-  viewChildren,
 } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
+import { commandPaletteCopy } from '../../content/command-palette';
+import { primaryAction, primaryNav } from '../../content/copy';
+import { CommandPaletteService } from '../../core/command-palette.service';
+import { Button } from '../../shared/button/button';
+import { PlintMark } from '../../shared/plint-mark/plint-mark';
 import { MobileMenu } from '../mobile-menu/mobile-menu';
-import { ScrollSpyService, navItems } from '../../core/scroll-spy.service';
-
-interface LinkMetrics {
-  readonly left: number;
-  readonly width: number;
-}
 
 @Component({
   selector: 'app-site-header',
-  imports: [MobileMenu],
+  imports: [RouterLink, RouterLinkActive, PlintMark, Button, MobileMenu],
   templateUrl: './site-header.html',
+  styleUrl: './site-header.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SiteHeader {
-  private readonly scrollSpy = inject(ScrollSpyService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly commandPalette = inject(CommandPaletteService);
 
-  protected readonly navItems = navItems;
-  protected readonly activeSection = this.scrollSpy.activeSection;
+  protected readonly navItems = primaryNav;
+  protected readonly action = primaryAction;
+  protected readonly searchLabel = commandPaletteCopy.triggerLabel;
+  protected readonly searchAriaLabel = commandPaletteCopy.triggerAriaLabel;
+  protected readonly searchOpen = this.commandPalette.isOpen;
   protected readonly scrolled = signal(false);
 
-  private readonly header = viewChild.required<ElementRef<HTMLElement>>('header');
-  private readonly nav = viewChild<ElementRef<HTMLElement>>('nav');
-  private readonly navLinks = viewChildren<ElementRef<HTMLAnchorElement>>('navLink');
-  private readonly linkMetrics = signal<readonly LinkMetrics[]>([]);
-
-  protected readonly indicatorTransform = computed(() => {
-    const index = navItems.findIndex((item) => item.id === this.activeSection());
-    const metrics = this.linkMetrics()[index];
-
-    return metrics ? `translate3d(${metrics.left}px, 0, 0) scaleX(${metrics.width})` : 'scaleX(0)';
-  });
+  protected openSearch(): void {
+    this.commandPalette.open();
+  }
 
   constructor() {
     afterNextRender(() => {
-      const header = this.header().nativeElement;
-      let stopSpy = this.scrollSpy.start(() => header.getBoundingClientRect().height);
+      const onScroll = (): void => this.scrolled.set(window.scrollY > 8);
 
-      const resizeObserver = new ResizeObserver(() => {
-        stopSpy();
-        stopSpy = this.scrollSpy.start(() => header.getBoundingClientRect().height);
-        this.measureLinks();
-      });
-
-      resizeObserver.observe(header);
-      resizeObserver.observe(this.nav()?.nativeElement ?? header);
-
-      const updateHeaderState = () => {
-        this.scrolled.set(window.scrollY > 8);
-      };
-
-      updateHeaderState();
-      window.addEventListener('scroll', updateHeaderState, { passive: true });
-
-      this.measureLinks();
-
-      this.destroyRef.onDestroy(() => {
-        stopSpy();
-        resizeObserver.disconnect();
-        window.removeEventListener('scroll', updateHeaderState);
-      });
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+      this.destroyRef.onDestroy(() => window.removeEventListener('scroll', onScroll));
     });
-  }
-
-  private measureLinks(): void {
-    const metrics = this.navLinks().map(({ nativeElement }) => ({
-      left: nativeElement.offsetLeft,
-      width: nativeElement.offsetWidth,
-    }));
-
-    this.linkMetrics.set(metrics);
   }
 }

@@ -1,0 +1,55 @@
+@if (service(); as service) {
+  <article class="service-detail" aria-labelledby="service-heading">
+    <div class="container-site">
+      <a class="service-detail__back" routerLink="/services">
+        <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M15 9 H4 M8 5 L4 9 L8 13" />
+        </svg>
+        {{ copy.backLabel }}
+      </a>
+
+      <header class="service-detail__header">
+        <div>
+          <h1 id="service-heading" class="service-detail__title">{{ service.name }}</h1>
+          <p class="service-detail__lede">{{ service.cardSentence }}</p>
+        </div>
+
+        <figure class="service-detail__stack">
+          <app-layer-stack
+            [layers]="layers"
+            [label]="stackLabel()"
+            [highlighted]="service.layers"
+            [interactive]="false"
+            [compact]="true"
+          />
+          <figcaption>{{ copy.stackHeading }}</figcaption>
+        </figure>
+      </header>
+
+      <div class="service-detail__columns">
+        <section class="service-detail__section" aria-labelledby="deliverables-heading" plintReveal>
+          <h2 id="deliverables-heading" class="service-detail__section-title" plintRevealItem>
+            {{ copy.deliverablesHeading }}
+          </h2>
+
+          <ul class="deliverables">
+            @for (item of service.deliverables; track item) {
+              <li class="deliverables__item" plintRevealItem>{{ item }}</li>
+            }
+          </ul>
+        </section>
+
+        <section class="service-detail__section" aria-labelledby="fit-heading" plintReveal>
+          <h2 id="fit-heading" class="service-detail__section-title" plintRevealItem>
+            {{ copy.fitHeading }}
+          </h2>
+          <p class="service-detail__fit" plintRevealItem>{{ service.whereItFits }}</p>
+        </section>
+      </div>
+    </div>
+
+    <app-closing-cta />
+  </article>
+} @else {
+  <app-not-found />
+}

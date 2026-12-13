@@ -1,0 +1,19 @@
+<div class="field">
+  <label class="field__label" [for]="fieldId()">
+    {{ label() }}
+    @if (required()) {
+      <span class="field__required" aria-hidden="true">*</span>
+    }
+  </label>
+
+  <ng-content />
+
+  <p class="field__message" [id]="fieldId() + '-message'" aria-live="polite">
+    @if (error()) {
+      <span class="field__error">{{ error() }}</span>
+    }
+    @if (hint()) {
+      <span class="field__hint">{{ hint() }}</span>
+    }
+  </p>
+</div>

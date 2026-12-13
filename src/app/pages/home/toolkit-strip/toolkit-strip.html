@@ -1,0 +1,25 @@
+<section class="toolkit">
+  <div
+    class="toolkit__viewport"
+    #viewport
+    role="group"
+    tabindex="0"
+    [attr.aria-label]="toolkit.ariaLabel"
+  >
+    <div class="toolkit__track" [class.toolkit__track--scrolling]="scrolling()">
+      <ul class="toolkit__list" #list>
+        <li class="toolkit__label">{{ toolkit.label }}</li>
+        @for (item of toolkit.items; track item) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+
+      <ul class="toolkit__list toolkit__duplicate" aria-hidden="true">
+        <li class="toolkit__label">{{ toolkit.label }}</li>
+        @for (item of toolkit.items; track item) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>

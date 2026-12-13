@@ -1,0 +1,103 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.surface {
+  fill: var(--color-panel);
+  stroke: var(--color-line);
+}
+
+.hair {
+  stroke: var(--color-line);
+  fill: none;
+}
+
+.ink {
+  fill: var(--color-muted);
+  opacity: 0.5;
+}
+
+.ink.strong {
+  opacity: 0.85;
+}
+
+.faint {
+  opacity: 0.28;
+}
+
+.bar {
+  fill: var(--color-slab-t);
+}
+
+.gold {
+  fill: var(--color-gold);
+}
+
+.goldfaint {
+  fill: var(--color-gold);
+  opacity: 0.4;
+}
+
+.goldline {
+  stroke: var(--color-gold);
+  fill: none;
+  stroke-width: 1.25;
+}
+
+.device {
+  fill: var(--color-panel-2);
+  stroke: var(--color-line-mid);
+}
+
+.screen {
+  fill: var(--color-navy);
+  stroke: var(--color-line);
+}
+
+.tile {
+  fill: var(--color-slab-l);
+  stroke: var(--color-line);
+}
+
+.navy {
+  fill: var(--color-navy);
+}
+
+.node {
+  fill: var(--color-panel-2);
+  stroke: var(--color-line-mid);
+}
+
+.node--active {
+  stroke: var(--color-gold);
+}
+
+.node-line {
+  stroke: var(--color-line-mid);
+}
+
+.bubble {
+  fill: var(--color-panel-2);
+  stroke: var(--color-line-mid);
+}
+
+.bubble--accent {
+  fill: none;
+  stroke: var(--color-gold);
+}
+
+.bubble-tail {
+  fill: var(--color-panel-2);
+  stroke: var(--color-line-mid);
+}
+
+.row-active {
+  fill: var(--color-gold-glow);
+}

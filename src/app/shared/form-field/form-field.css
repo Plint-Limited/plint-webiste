@@ -1,0 +1,38 @@
+:host {
+  display: block;
+}
+
+.field__label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.field__required {
+  margin-left: 4px;
+  color: var(--color-gold);
+}
+
+.field__message:not(:empty) {
+  margin-top: 8px;
+}
+
+.field__message {
+  margin-bottom: 0;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.field__error {
+  display: block;
+  color: var(--color-gold-hi);
+}
+
+.field__hint {
+  display: block;
+}

@@ -1,0 +1,124 @@
+:host {
+  display: block;
+}
+
+.service-detail {
+  padding-top: clamp(2rem, 4vw, 3rem);
+}
+
+.service-detail__back {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-muted);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  transition: color 150ms var(--ease-plint);
+}
+
+.service-detail__back svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  transition: transform 150ms var(--ease-plint);
+}
+
+.service-detail__back:hover {
+  color: var(--color-gold);
+}
+
+.service-detail__back:hover svg {
+  transform: translateX(-3px);
+}
+
+.service-detail__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 330px);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: center;
+  padding-block: clamp(2rem, 5vw, 4.5rem) clamp(2.5rem, 6vw, 5rem);
+}
+
+.service-detail__title {
+  max-width: 16ch;
+  font-size: var(--text-display);
+  line-height: var(--text-display--line-height);
+  letter-spacing: var(--text-display--letter-spacing);
+  font-weight: var(--text-display--font-weight);
+}
+
+.service-detail__lede {
+  max-width: 46ch;
+  margin-top: 20px;
+  color: var(--color-muted);
+}
+
+.service-detail__stack {
+  width: 100%;
+  max-width: 330px;
+  margin: 0;
+  justify-self: center;
+}
+
+.service-detail__stack figcaption {
+  margin-top: 12px;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.service-detail__columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 6vw, 5rem);
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+  border-top: 1px solid var(--color-line);
+}
+
+.service-detail__section-title {
+  margin-bottom: 22px;
+  font-size: var(--text-h3);
+  line-height: var(--text-h3--line-height);
+  letter-spacing: var(--text-h3--letter-spacing);
+}
+
+.deliverables {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--color-line);
+  list-style: none;
+}
+
+.deliverables__item {
+  padding-block: 16px;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.service-detail__fit {
+  max-width: 52ch;
+  color: var(--color-muted);
+}
+
+@media (max-width: 899px) {
+  .service-detail__header {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .service-detail__stack {
+    max-width: 240px;
+    justify-self: start;
+  }
+
+  .service-detail__stack figcaption {
+    text-align: left;
+  }
+
+  .service-detail__columns {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}

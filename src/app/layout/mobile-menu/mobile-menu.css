@@ -1,0 +1,117 @@
+:host {
+  display: block;
+  margin-left: auto;
+}
+
+.menu-button {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-control);
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.menu-button:hover {
+  border-color: var(--color-gold);
+}
+
+.menu-button:hover span,
+.menu-button[aria-expanded='true'] span {
+  background-color: var(--color-gold);
+}
+
+.menu-button span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background-color: var(--color-text);
+  transition:
+    transform 180ms var(--ease-plint),
+    background-color 150ms var(--ease-plint);
+}
+
+.menu-button[aria-expanded='true'] span:first-child {
+  transform: translateY(3px) rotate(45deg);
+}
+
+.menu-button[aria-expanded='true'] span:last-child {
+  transform: translateY(-3px) rotate(-45deg);
+}
+
+.menu-panel {
+  position: fixed;
+  top: var(--header-offset);
+  right: 0;
+  left: 0;
+  z-index: 39;
+  max-height: calc(100svh - var(--header-offset));
+  overflow-y: auto;
+  border-bottom: 1px solid var(--color-line);
+  background-color: var(--color-navy);
+  animation: menu-in 180ms var(--ease-plint);
+}
+
+.menu-panel__nav {
+  padding: 6px var(--spacing-gutter) 20px;
+}
+
+.menu-panel__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-panel__link {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--color-line);
+  color: var(--color-muted);
+  font-size: 1rem;
+  transition: color 150ms var(--ease-plint);
+}
+
+.menu-panel__link:hover {
+  color: var(--color-text);
+}
+
+.menu-panel__cta {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  margin-top: 12px;
+  color: var(--color-gold);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.menu-panel__cta:hover {
+  color: var(--color-gold-hi);
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 900px) {
+  :host {
+    display: none;
+  }
+}

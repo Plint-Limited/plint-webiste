@@ -1,13 +1,10 @@
-<a class="skip-link" href="#main-content">Skip to main content</a>
+<a class="skip-link" href="#main-content">{{ skipLinkLabel }}</a>
 
 <app-site-header />
+<app-command-palette />
 
 <main id="main-content" tabindex="-1">
-  <app-hero />
-  <app-about />
-  <app-vision />
-  <app-corporate-info />
-  <app-contact />
+  <router-outlet />
 </main>
 
 <app-site-footer />

@@ -1,0 +1,133 @@
+<article class="about" aria-labelledby="about-heading">
+  <header class="about-intro">
+    <div class="container-site">
+      <h1 id="about-heading" class="about-intro__title">{{ copy.heading }}</h1>
+
+      <div class="about-intro__grid">
+        <p class="about-intro__story">{{ copy.story }}</p>
+        <p class="about-intro__lead">{{ copy.lead }}</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="about-pillars">
+    <div class="container-site">
+      <div class="about-pillars__grid" plintReveal>
+        <section class="about-pillars__item" aria-labelledby="vision-heading">
+          <h2
+            id="vision-heading"
+            class="about-pillars__heading text-h3 font-display"
+            plintRevealItem
+          >
+            {{ copy.vision.heading }}
+          </h2>
+          <p class="about-pillars__body" plintRevealItem>{{ copy.vision.body }}</p>
+        </section>
+
+        <section class="about-pillars__item" aria-labelledby="mission-heading">
+          <h2
+            id="mission-heading"
+            class="about-pillars__heading text-h3 font-display"
+            plintRevealItem
+          >
+            {{ copy.mission.heading }}
+          </h2>
+          <p class="about-pillars__body" plintRevealItem>{{ copy.mission.body }}</p>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-philosophy">
+    <div class="container-site">
+      <p class="about-philosophy__statement" plintReveal>{{ copy.philosophy }}</p>
+    </div>
+  </div>
+
+  <section class="about-values" [attr.aria-label]="copy.valuesLabel">
+    <div class="container-site">
+      <dl class="values" plintReveal>
+        @for (value of values; track value.name) {
+          <div class="value" plintRevealItem>
+            <dt class="value__name text-h3 font-display">{{ value.name }}</dt>
+            <dd class="value__body">{{ value.description }}</dd>
+          </div>
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="about-company" aria-labelledby="company-heading">
+    <div class="container-site">
+      <div class="company-panel" plintReveal>
+        <h2
+          id="company-heading"
+          class="company-panel__heading text-h3 font-display"
+          plintRevealItem
+        >
+          {{ copy.company.heading }}
+        </h2>
+
+        <dl class="company-panel__list">
+          <div class="company-row" plintRevealItem>
+            <dt class="company-row__label">{{ copy.company.labels.name }}</dt>
+            <dd class="company-row__value">{{ siteConfig.legalName }}</dd>
+          </div>
+
+          <div class="company-row" plintRevealItem>
+            <dt class="company-row__label">{{ copy.company.labels.rc }}</dt>
+            <dd class="company-row__value">{{ siteConfig.rcNumber }}</dd>
+          </div>
+
+          <div class="company-row" plintRevealItem>
+            <dt class="company-row__label">{{ copy.company.labels.legalStructure }}</dt>
+            <dd class="company-row__value">{{ copy.company.legalStructure }}</dd>
+          </div>
+
+          <div class="company-row" plintRevealItem>
+            <dt class="company-row__label">{{ copy.company.labels.country }}</dt>
+            <dd class="company-row__value">{{ copy.company.country }}</dd>
+          </div>
+
+          <div class="company-row" plintRevealItem>
+            <dt class="company-row__label">{{ copy.company.labels.email }}</dt>
+            <dd class="company-row__value">
+              <a class="company-panel__link" [href]="mailto">{{ siteConfig.email }}</a>
+            </dd>
+          </div>
+
+          <div class="company-row" plintRevealItem>
+            <dt class="company-row__label">{{ copy.company.labels.website }}</dt>
+            <dd class="company-row__value">
+              <a
+                class="company-panel__link"
+                [href]="siteConfig.website"
+                target="_blank"
+                rel="noopener"
+              >
+                {{ websiteLabel }}
+                <span class="sr-only">{{ copy.company.externalHint }}</span>
+              </a>
+            </dd>
+          </div>
+
+          @if (siteConfig.registeredAddress; as address) {
+            <div class="company-row" plintRevealItem>
+              <dt class="company-row__label">{{ copy.company.labels.address }}</dt>
+              <dd class="company-row__value">{{ address }}</dd>
+            </div>
+          }
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <div class="about-signoff">
+    <div class="container-site">
+      <div class="about-signoff__inner" plintReveal>
+        <p class="about-signoff__slogan" plintRevealItem>{{ slogan }}</p>
+        <p class="about-signoff__closing" plintRevealItem>{{ copy.closingLine }}</p>
+      </div>
+    </div>
+  </div>
+</article>

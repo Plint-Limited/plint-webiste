@@ -1,0 +1,36 @@
+<section class="services section-space" aria-labelledby="services-heading">
+  <div class="container-site">
+    <app-section-heading headingId="services-heading" [heading]="copy.servicesHeading" />
+
+    <div class="services__grid" plintReveal>
+      @for (service of services; track service.slug) {
+        <a
+          class="card"
+          [class.card--wide]="service.slug === 'custom-software'"
+          [class.card--large]="service.slug === 'web-and-mobile-apps'"
+          [class.card--cloud]="service.slug === 'cloud-and-devops'"
+          [class.card--ai]="service.slug === 'ai-and-automation'"
+          [class.card--enterprise]="service.slug === 'enterprise-systems'"
+          [routerLink]="['/services', service.slug]"
+          plintSpotlight
+          plintRevealItem
+        >
+          <div class="card__text">
+            <h3 class="card__name">{{ service.name }}</h3>
+            <p class="card__sentence">{{ service.cardSentence }}</p>
+          </div>
+
+          <div class="card__mock" aria-hidden="true">
+            <app-service-mock [variant]="mockFor(service.slug)" />
+          </div>
+
+          <span class="card__arrow" aria-hidden="true">
+            <svg viewBox="0 0 18 18" fill="none">
+              <path d="M5 13 L13 5 M6 5 H13 V12" />
+            </svg>
+          </span>
+        </a>
+      }
+    </div>
+  </div>
+</section>

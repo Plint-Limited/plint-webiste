@@ -1,34 +1,49 @@
-<header #header class="site-header" [class.is-scrolled]="scrolled()">
-  <div class="container-site site-header__bar">
-    <a class="site-header__logo" href="#home">
-      <picture>
-        <source srcset="/brand/plint-logo-horizontal.webp" type="image/webp" />
-        <img src="/brand/plint-logo-horizontal.png" alt="PLINT LIMITED" width="1022" height="407" />
-      </picture>
-    </a>
+<header class="header" [class.header--solid]="scrolled()">
+  <div class="header-bar container-site">
+    <app-plint-mark />
 
-    <nav #nav class="site-header__nav" aria-label="Primary">
-      <ul class="site-header__list">
-        @for (item of navItems; track item.id) {
-          <li class="site-header__item">
-            <a
-              #navLink
-              class="site-header__link"
-              [class.is-active]="activeSection() === item.id"
-              [href]="'#' + item.id"
-              [attr.aria-current]="activeSection() === item.id ? 'location' : null"
-            >
-              {{ item.label }}
-            </a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul class="site-nav__list">
+        @for (item of navItems; track item.label) {
+          <li class="site-nav__item">
+            @if (item.fragment) {
+              <a class="site-nav__link" [routerLink]="item.path" [fragment]="item.fragment">
+                {{ item.label }}
+              </a>
+            } @else {
+              <a
+                class="site-nav__link"
+                [routerLink]="item.path"
+                routerLinkActive="site-nav__link--active"
+                ariaCurrentWhenActive="page"
+              >
+                {{ item.label }}
+              </a>
+            }
           </li>
         }
       </ul>
-      <span
-        class="site-header__indicator"
-        aria-hidden="true"
-        [style.transform]="indicatorTransform()"
-      ></span>
     </nav>
+
+    <button
+      class="search-trigger"
+      type="button"
+      [attr.aria-label]="searchAriaLabel"
+      [attr.aria-expanded]="searchOpen()"
+      aria-haspopup="dialog"
+      aria-keyshortcuts="Control+K Meta+K"
+      (click)="openSearch()"
+    >
+      <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+        <circle cx="7.5" cy="7.5" r="4.75" />
+        <path d="M11 11 L15 15" />
+      </svg>
+      {{ searchLabel }}
+    </button>
+
+    <app-button class="header-action" [href]="action.path" variant="primary" size="header">
+      {{ action.label }}
+    </app-button>
 
     <app-mobile-menu />
   </div>

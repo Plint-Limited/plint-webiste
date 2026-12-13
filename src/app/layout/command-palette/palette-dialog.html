@@ -1,0 +1,93 @@
+@if (rendered()) {
+  <div
+    class="palette-overlay"
+    tabindex="-1"
+    [class.palette-overlay--closing]="closing()"
+    (click)="onBackdropClick($event)"
+    (keydown)="onKeydown($event)"
+  >
+    <div
+      class="palette"
+      [class.palette--closing]="closing()"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="palette-title"
+      aria-describedby="palette-description"
+    >
+      <div class="palette__head">
+        <h2 id="palette-title" class="palette__title">{{ copy.title }}</h2>
+        <p id="palette-description" class="palette__description">{{ copy.description }}</p>
+      </div>
+
+      <div class="palette__search">
+        <svg class="palette__icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <circle cx="7.5" cy="7.5" r="4.75" />
+          <path d="M11 11 L15 15" />
+        </svg>
+
+        <input
+          #searchInput
+          class="palette__input"
+          type="text"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded="true"
+          aria-controls="palette-results"
+          [attr.aria-activedescendant]="activeId()"
+          [attr.aria-label]="copy.inputLabel"
+          [attr.placeholder]="copy.placeholder"
+          [value]="query()"
+          autocomplete="off"
+          spellcheck="false"
+          (input)="onQuery($event)"
+        />
+
+        <button
+          #closeButton
+          class="palette__close"
+          type="button"
+          [attr.aria-label]="copy.closeLabel"
+          (click)="palette.close()"
+        >
+          <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M4 4 L14 14 M14 4 L4 14" />
+          </svg>
+        </button>
+      </div>
+
+      <ul
+        id="palette-results"
+        class="palette__results"
+        role="listbox"
+        [attr.aria-label]="copy.resultsLabel"
+      >
+        @for (item of results(); track item.id; let i = $index) {
+          <li
+            class="palette__option"
+            [class.palette__option--active]="activeIndex() === i"
+            [id]="optionId(item)"
+            role="option"
+            tabindex="-1"
+            [attr.aria-selected]="activeIndex() === i ? 'true' : 'false'"
+            (mouseenter)="onOptionHover(i)"
+            (mousedown)="$event.preventDefault()"
+            (keydown.enter)="activate(item)"
+            (click)="activate(item)"
+          >
+            <span class="palette__option-label">{{ item.label }}</span>
+            <span class="palette__option-detail">{{ item.detail }}</span>
+          </li>
+        }
+      </ul>
+
+      @if (results().length === 0) {
+        <p class="palette__empty" role="status">{{ copy.emptyLabel }}</p>
+      }
+
+      <p id="palette-hint" class="palette__hint">
+        {{ copy.hint }}
+        <span class="palette__shortcut">{{ copy.shortcutHint }}</span>
+      </p>
+    </div>
+  </div>
+}

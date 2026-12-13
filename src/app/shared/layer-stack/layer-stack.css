@@ -1,0 +1,128 @@
+:host {
+  display: block;
+}
+
+.stack {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.gold-stop {
+  stop-color: var(--color-gold);
+}
+
+.gold-stop--hi {
+  stop-color: var(--color-gold-hi);
+}
+
+.face {
+  stroke: var(--color-slab-edge);
+  stroke-width: 1;
+  stroke-linejoin: round;
+  transition: fill 300ms var(--ease-plint);
+}
+
+.face--top {
+  fill: var(--color-slab-t);
+}
+
+.face--left {
+  fill: var(--color-slab-l);
+}
+
+.face--right {
+  fill: var(--color-slab-r);
+}
+
+.tier {
+  cursor: pointer;
+  outline: none;
+  transition:
+    opacity 300ms var(--ease-plint),
+    filter 300ms var(--ease-plint);
+}
+
+.tier--active .face--left {
+  fill: var(--color-slab-gold-l);
+}
+
+.tier--active .face--right {
+  fill: var(--color-slab-gold-r);
+}
+
+.tier--active {
+  filter: drop-shadow(0 0 22px var(--color-gold-glow-strong));
+}
+
+.stack--has-active .tier:not(.tier--active) {
+  opacity: 0.5;
+}
+
+:host(.layer-stack--static) .tier {
+  cursor: default;
+}
+
+.tier:focus-visible .face--top {
+  stroke: var(--color-gold);
+  stroke-width: 2;
+}
+
+.layer-par {
+  transform: translateX(calc(var(--px, 0) * var(--k) * 1px));
+  transition: transform 500ms var(--ease-plint);
+}
+
+.leader {
+  stroke: var(--color-line-mid);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+
+.tier--active .leader {
+  stroke: var(--color-gold);
+  stroke-dasharray: none;
+}
+
+.label {
+  fill: var(--color-muted);
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  transition: fill 300ms var(--ease-plint);
+}
+
+.tier--active .label {
+  fill: var(--color-white);
+}
+
+:host(.is-entering) .layer-enter {
+  animation: layer-drop 900ms var(--ease-plint) both;
+  animation-delay: calc(var(--i) * 160ms + 250ms);
+}
+
+@keyframes layer-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-44px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+:host(.layer-stack--compact) .leader,
+:host(.layer-stack--compact) .label {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  .leader,
+  .label {
+    display: none;
+  }
+}

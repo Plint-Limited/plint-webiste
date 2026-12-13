@@ -1,0 +1,17 @@
+<section class="closing" aria-labelledby="closing-heading">
+  <div class="container-site">
+    <div class="closing__panel" plintReveal>
+      <div class="closing__glow" aria-hidden="true"></div>
+
+      <div class="closing__content">
+        <h2 id="closing-heading" class="closing__heading" plintRevealItem>
+          {{ copy.ctaHeading }}
+        </h2>
+        <p class="closing__body" plintRevealItem>{{ copy.ctaBody }}</p>
+        <div class="closing__action" plintRevealItem>
+          <app-button [href]="action.path">{{ action.label }}</app-button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

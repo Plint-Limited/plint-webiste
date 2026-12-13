@@ -1,0 +1,9 @@
+<div class="section-heading" plintReveal>
+  <h2 class="section-heading__title" [id]="headingId() || null" plintRevealItem>
+    {{ heading() }}
+  </h2>
+
+  @if (intro()) {
+    <p class="section-heading__intro" plintRevealItem>{{ intro() }}</p>
+  }
+</div>

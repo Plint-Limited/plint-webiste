@@ -1,0 +1,27 @@
+<section class="not-found section-space" aria-labelledby="not-found-heading">
+  <div class="container-site">
+    <div class="not-found__grid">
+      <div class="not-found__copy">
+        <p class="not-found__code" aria-hidden="true">{{ copy.code }}</p>
+        <h1 id="not-found-heading" class="not-found__heading">{{ copy.heading }}</h1>
+        <p class="not-found__body">{{ copy.body }}</p>
+
+        <div class="not-found__actions">
+          <app-button [href]="copy.homePath">{{ copy.homeLabel }}</app-button>
+          <app-button variant="secondary" [href]="copy.contactPath">
+            {{ copy.contactLabel }}
+          </app-button>
+        </div>
+      </div>
+
+      <div class="not-found__visual" aria-hidden="true">
+        <app-layer-stack
+          [layers]="layers"
+          [label]="copy.stackLabel"
+          [interactive]="false"
+          [compact]="true"
+        />
+      </div>
+    </div>
+  </div>
+</section>

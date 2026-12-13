@@ -1,0 +1,112 @@
+:host {
+  display: block;
+}
+
+.toolkit {
+  --toolkit-gap: 44px;
+  --toolkit-gutter: 28px;
+
+  border-block: 1px solid var(--color-line);
+  background-color: var(--color-panel);
+}
+
+.toolkit__viewport {
+  overflow: hidden;
+}
+
+.toolkit__viewport:focus-visible {
+  outline-offset: -3px;
+}
+
+.toolkit__track {
+  display: flex;
+}
+
+.toolkit__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px var(--toolkit-gap);
+  align-items: center;
+  width: 100%;
+  max-width: var(--container-site);
+  margin-inline: auto;
+  padding: 22px var(--toolkit-gutter);
+  list-style: none;
+  color: var(--color-muted);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.toolkit__label {
+  color: var(--color-text);
+}
+
+.toolkit__duplicate {
+  display: none;
+}
+
+.toolkit__track--scrolling {
+  width: max-content;
+  animation: toolkit-marquee 60s linear infinite;
+}
+
+.toolkit__track--scrolling:hover,
+.toolkit__track--scrolling:focus-within,
+.toolkit__viewport:focus-within .toolkit__track--scrolling {
+  animation-play-state: paused;
+}
+
+.toolkit__track--scrolling .toolkit__list {
+  flex: none;
+  flex-wrap: nowrap;
+  width: max-content;
+  max-width: none;
+  margin: 0;
+  padding: 22px calc(var(--toolkit-gap) - var(--toolkit-gutter)) 22px var(--toolkit-gutter);
+}
+
+.toolkit__track--scrolling .toolkit__duplicate {
+  display: flex;
+}
+
+@keyframes toolkit-marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 899px) {
+  .toolkit {
+    --toolkit-gap: 28px;
+    --toolkit-gutter: 20px;
+  }
+
+  .toolkit__list,
+  .toolkit__track--scrolling .toolkit__list {
+    padding-block: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toolkit__track {
+    animation: none !important;
+  }
+
+  .toolkit__duplicate {
+    display: none !important;
+  }
+
+  .toolkit__track--scrolling .toolkit__list {
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: var(--container-site);
+    margin-inline: auto;
+    padding: 22px var(--toolkit-gutter);
+  }
+}

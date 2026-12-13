@@ -1,0 +1,18 @@
+@if (items.length > 0) {
+  <section class="work section-space" aria-labelledby="work-heading">
+    <div class="container-site">
+      <app-section-heading headingId="work-heading" [heading]="copy.workHeading" />
+
+      <ul class="work__grid" plintReveal>
+        @for (item of items; track item.name) {
+          <li class="work__item" plintRevealItem>
+            <a class="work__link" [routerLink]="item.href">
+              <h3 class="work__name">{{ item.name }}</h3>
+              <p class="work__summary">{{ item.summary }}</p>
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+}

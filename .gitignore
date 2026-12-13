@@ -39,6 +39,9 @@ testem.log
 /typings
 __screenshots__/
 
+# Local Cloudflare secrets
+.dev.vars
+
 # System files
 .DS_Store
 Thumbs.db

@@ -1,0 +1,115 @@
+:host {
+  display: block;
+}
+
+.services-index {
+  padding-top: clamp(3rem, 7vw, 6rem);
+}
+
+.services-index__heading {
+  font-size: var(--text-h2);
+  line-height: var(--text-h2--line-height);
+  letter-spacing: var(--text-h2--letter-spacing);
+  font-weight: var(--text-h2--font-weight);
+}
+
+.services-list {
+  margin: clamp(2.5rem, 5vw, 4.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.service-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 190px max-content;
+  grid-template-areas: 'text stack action';
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+  padding: clamp(2rem, 4vw, 2.75rem) 0;
+  border-top: 1px solid var(--color-line);
+  color: var(--color-text);
+}
+
+.services-list__item:last-child .service-row {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.service-row__text {
+  grid-area: text;
+}
+
+.service-row__name {
+  font-size: var(--text-h3);
+  line-height: var(--text-h3--line-height);
+  letter-spacing: var(--text-h3--letter-spacing);
+  transition: color 150ms var(--ease-plint);
+}
+
+.service-row__sentence {
+  max-width: 54ch;
+  margin-top: 12px;
+  color: var(--color-muted);
+}
+
+.service-row__stack {
+  grid-area: stack;
+  width: 100%;
+  max-width: 190px;
+  justify-self: center;
+}
+
+.service-row__action {
+  grid-area: action;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-muted);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition:
+    color 150ms var(--ease-plint),
+    transform 150ms var(--ease-plint);
+}
+
+.service-row__action svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 1.25;
+}
+
+.service-row:hover .service-row__name,
+.service-row:focus-visible .service-row__name,
+.service-row:hover .service-row__action,
+.service-row:focus-visible .service-row__action {
+  color: var(--color-gold);
+}
+
+.service-row:hover .service-row__action,
+.service-row:focus-visible .service-row__action {
+  transform: translateX(4px);
+}
+
+@media (max-width: 899px) {
+  .service-row {
+    grid-template-columns: minmax(0, 1fr) max-content;
+    grid-template-areas:
+      'text text'
+      'stack action';
+    gap: 24px 32px;
+    align-items: end;
+    padding: 2rem 0;
+  }
+
+  .service-row__stack {
+    max-width: 160px;
+    justify-self: start;
+  }
+
+  .service-row__action {
+    justify-self: end;
+  }
+}

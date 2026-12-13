@@ -2,6 +2,6 @@
 dist
 node_modules
 PROJECT_SPEC.md
-plint-logo-pack
+reference
 public/brand
 package-lock.json

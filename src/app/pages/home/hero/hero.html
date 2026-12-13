@@ -1,0 +1,52 @@
+<section class="hero" aria-labelledby="hero-heading">
+  <div class="hero__grid" aria-hidden="true"></div>
+
+  <div class="hero__copy">
+    <h1 id="hero-heading" class="hero__heading">{{ copy.heading }}</h1>
+    <p class="hero__lede">{{ copy.lede }}</p>
+    <div class="hero__cta">
+      <app-button [href]="primaryAction.path">{{ primaryAction.label }}</app-button>
+      <app-button
+        variant="secondary"
+        [href]="howWeWorkAction.path"
+        [fragment]="howWeWorkAction.fragment ?? null"
+      >
+        {{ howWeWorkAction.label }}
+      </app-button>
+    </div>
+  </div>
+
+  <div class="hero__stage" (pointermove)="onPointerMove($event)" (pointerleave)="onPointerLeave()">
+    <div class="hero__glow" aria-hidden="true"></div>
+
+    <app-layer-stack
+      class="hero__stack"
+      [class.is-entering]="motion()"
+      [layers]="layers"
+      [label]="copy.stackLabel"
+      [(activeIndex)]="activeIndex"
+      [compact]="compact()"
+      [pointerOffset]="pointerOffset()"
+      (interactionStart)="onInteractionStart()"
+      (interactionEnd)="onInteractionEnd()"
+    />
+
+    <div class="hero__chips" role="group" [attr.aria-label]="copy.chipsLabel">
+      @for (layer of layers; track layer.id; let i = $index) {
+        <button
+          class="hero__chip"
+          type="button"
+          [attr.aria-pressed]="activeIndex() === i"
+          (click)="selectLayer(i)"
+        >
+          {{ layer.name }}
+        </button>
+      }
+    </div>
+
+    <div class="hero__caption" aria-live="polite" [style.opacity]="captionVisible() ? null : 0">
+      <h2 class="hero__caption-title">{{ activeLayer().name }}</h2>
+      <p class="hero__caption-body">{{ activeLayer().description }}</p>
+    </div>
+  </div>
+</section>

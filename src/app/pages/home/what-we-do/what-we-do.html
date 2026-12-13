@@ -1,0 +1,33 @@
+<section id="what-we-do" class="what section-space" aria-labelledby="what-we-do-heading">
+  <div class="container-site">
+    <div class="what__grid">
+      <div class="what__copy">
+        <app-section-heading
+          headingId="what-we-do-heading"
+          [heading]="copy.whatWeDoHeading"
+          [intro]="copy.whatWeDoBody"
+        />
+
+        <div class="what__layers" #layerList plintReveal>
+          @for (layer of layers; track layer.id; let i = $index) {
+            <article class="layer" [class.layer--active]="activeIndex() === i" plintRevealItem>
+              <h3 class="layer__name">{{ layer.name }}</h3>
+              <p class="layer__body">{{ layer.description }}</p>
+            </article>
+          }
+        </div>
+      </div>
+
+      <div class="what__visual">
+        <div class="what__glow" aria-hidden="true"></div>
+        <app-layer-stack
+          [layers]="layers"
+          [label]="heroCopy.stackLabel"
+          [compact]="true"
+          [interactive]="false"
+          [(activeIndex)]="activeIndex"
+        />
+      </div>
+    </div>
+  </div>
+</section>

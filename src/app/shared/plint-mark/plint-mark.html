@@ -1,0 +1,15 @@
+<a class="brand" routerLink="/" aria-label="PLINT LIMITED home">
+  <svg class="mark" viewBox="0 0 64 54" aria-hidden="true" focusable="false">
+    @for (tier of tiers; track $index) {
+      <g class="tier" [class.tier--gold]="tier.gold">
+        <polygon class="face face--right" [attr.points]="tier.right" />
+        <polygon class="face face--left" [attr.points]="tier.left" />
+        <polygon class="face face--top" [attr.points]="tier.top" />
+      </g>
+    }
+  </svg>
+  <span class="wordmark">
+    PLINT
+    <small>LIMITED</small>
+  </span>
+</a>

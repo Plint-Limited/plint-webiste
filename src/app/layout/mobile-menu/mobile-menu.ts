@@ -4,59 +4,47 @@ import {
   DestroyRef,
   ElementRef,
   afterNextRender,
-  afterRenderEffect,
   inject,
   signal,
   viewChild,
 } from '@angular/core';
-import { ScrollSpyService, navItems } from '../../core/scroll-spy.service';
+import { RouterLink } from '@angular/router';
+import { primaryAction, primaryNav } from '../../content/copy';
 
 @Component({
   selector: 'app-mobile-menu',
+  imports: [RouterLink],
   templateUrl: './mobile-menu.html',
+  styleUrl: './mobile-menu.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    '(keydown)': 'onKeydown($event)',
+    '(document:keydown.escape)': 'onEscape()',
   },
 })
 export class MobileMenu {
-  private readonly scrollSpy = inject(ScrollSpyService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly menuButton = viewChild.required<ElementRef<HTMLButtonElement>>('menuButton');
 
-  protected readonly navItems = navItems;
-  protected readonly activeSection = this.scrollSpy.activeSection;
+  protected readonly navItems = primaryNav;
+  protected readonly action = primaryAction;
   protected readonly open = signal(false);
 
-  private readonly menuButton = viewChild.required<ElementRef<HTMLButtonElement>>('menuButton');
-  private readonly menuPanel = viewChild<ElementRef<HTMLElement>>('menuPanel');
-
   constructor() {
-    afterRenderEffect(() => {
-      if (this.open()) {
-        this.menuPanel()?.nativeElement.querySelector<HTMLAnchorElement>('a')?.focus();
-      }
-    });
-
     afterNextRender(() => {
-      const desktop = window.matchMedia('(min-width: 48rem)');
-      const onBreakpointChange = (event: MediaQueryListEvent) => {
+      const desktop = window.matchMedia('(min-width: 900px)');
+      const onChange = (event: MediaQueryListEvent): void => {
         if (event.matches) {
           this.close(false);
         }
       };
 
-      desktop.addEventListener('change', onBreakpointChange);
-      this.destroyRef.onDestroy(() => desktop.removeEventListener('change', onBreakpointChange));
+      desktop.addEventListener('change', onChange);
+      this.destroyRef.onDestroy(() => desktop.removeEventListener('change', onChange));
     });
   }
 
   protected toggle(): void {
-    if (this.open()) {
-      this.close(true);
-      return;
-    }
-
-    this.open.set(true);
+    this.open.update((open) => !open);
   }
 
   protected close(restoreFocus: boolean): void {
@@ -71,10 +59,7 @@ export class MobileMenu {
     }
   }
 
-  protected onKeydown(event: KeyboardEvent): void {
-    if (event.key === 'Escape' && this.open()) {
-      event.preventDefault();
-      this.close(true);
-    }
+  protected onEscape(): void {
+    this.close(true);
   }
 }

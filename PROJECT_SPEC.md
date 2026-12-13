@@ -1,199 +1,207 @@
-# PLINT LIMITED — Corporate Website: Project Spec
+# PLINT LIMITED: Website Spec (v2)
 
-> Single source of truth. Read this file fully at the start of every session and before every task.
-> If a request conflicts with this file, follow this file and say so. Do not invent content, colours, fonts or sections that are not defined here.
+> Single source of truth. Read this file completely at the start of every session and before every task.
+> If a request conflicts with this file, follow this file and say so. Never invent copy, numbers, clients, testimonials or colours that are not defined here.
+> The approved visual reference is `reference/plint-hero-prototype.html`. Open it in a browser and read its source. It defines the hero, the colour feel, the type, the slab geometry and the motion character. Match it.
 
-## 1. What we are building
+## 1. Product
 
-Official one-page corporate identity website for **PLINT LIMITED** (RC 10027650, Nigeria), served at `www.plintlimited.com`.
-It is a credibility document, not a marketing site. Visitors are partners, institutions, regulators and procurement officers. They should understand who PLINT is, verify it is a registered company, and be able to make contact. Nothing else.
+The official website of **PLINT LIMITED**, a Nigerian software company (RC 10027650). It must feel like a top-tier modern software studio: confident, precise, fast, alive. Audience: business owners, institutions and technical decision-makers deciding whether to trust PLINT with software.
 
-**Stack (fixed):** Angular (latest stable) + Tailwind CSS v4 + TypeScript strict. Static prerender (SSG), no runtime server for the site itself.
-**Out of scope (from the proposal):** CMS, login, e-commerce, payments, blog, databases, third-party widgets, decorative or distracting animation.
+**The idea:** PLINT is named after the plinth, a load-bearing base. A software product is also a stack of layers: infrastructure, data, services, interface. The site is built around that idea. The isometric layered stack from the logo is the signature visual and is reused sparingly across the site.
+
+**Stack (fixed):** Angular (latest stable), TypeScript strict, Tailwind CSS v4, GSAP + ScrollTrigger, Lenis. Static prerender (SSG) with the Angular router. No UI library, no icon font, no Three.js, no backend.
+**Dark only.** A light theme is out of scope.
 
 ## 2. Quality bar (non-negotiable)
 
-- Lighthouse mobile: Performance ≥ 95, Accessibility 100, Best Practices ≥ 95, SEO 100.
-- Initial JS budget ≤ 130 KB gzip. LCP < 2.0 s on throttled 4G. CLS < 0.02.
-- WCAG 2.2 AA: visible focus, full keyboard path, semantic landmarks, correct contrast, reduced-motion respected.
-- Strict TypeScript, no `any`, no unused code, no leftover boilerplate, no console output, no TODO comments in committed code.
-- Every component: standalone, `ChangeDetectionStrategy.OnPush`, signals for state, `input()`/`output()` functions, native control flow (`@if`, `@for`). No NgModules. Zoneless if the installed Angular version supports it.
-- Content lives in typed data files, not inline in templates. Changing copy must never require touching markup.
-- No UI library. No icon font. Inline SVG only, kept to a tiny set.
-- It must look designed by a person with a point of view: restrained, exact, architectural. It must not look like a template.
+- Lighthouse mobile: Performance ≥ 90, Accessibility 100, Best Practices ≥ 95, SEO 100.
+- Initial JS ≤ 180 KB gzip. Route chunks lazy-loaded. LCP < 2.5 s on throttled 4G. CLS < 0.05.
+- WCAG 2.2 AA: visible focus, full keyboard use, correct landmarks, contrast, `prefers-reduced-motion` respected.
+- Strict TypeScript, no `any`, no dead code, no console output, no TODO comments, no leftover boilerplate.
+- Every component standalone, `ChangeDetectionStrategy.OnPush`, signals for state, `input()`/`output()` functions, native control flow. Zoneless if the installed version supports it.
+- All copy and data live in typed files under `src/app/content/`. Templates contain no hardcoded copy.
+- SSR-safe: nothing touches `window`, `document` or GSAP outside `afterNextRender` or `isPlatformBrowser`. Content must be fully visible and readable with JavaScript disabled.
+- It must look designed by a senior designer with a point of view, never like a generated template.
 
 ## 3. Design system
 
-### 3.1 Colour tokens (define once in Tailwind `@theme`, never hardcode hex in components)
+### 3.1 Tokens (define once in Tailwind `@theme`; no hex values in components)
 
-| Token | Hex | Use |
+| Token | Value | Use |
 |---|---|---|
-| `navy` | `#07111B` | Dark bands, headings on light, footer |
-| `gold` | `#C6A45C` | Hairlines, active indicator, button border, focus ring. **Never as text on white or off-white** (contrast fails). Allowed as text on navy. |
-| `white` | `#FFFFFF` | Page canvas |
-| `stone` | `#F2F2EF` | Alternating bands, registry panel, form surfaces |
-| `graphite` | `#252B32` | Body copy, labels, borders at low opacity |
+| `navy` | `#07111B` | Page background |
+| `panel` | `#0C1A28` | Raised bands and cards |
+| `panel-2` | `#112335` | Hover and nested surfaces |
+| `line` | `rgba(255,255,255,.10)` | Hairlines and borders |
+| `text` | `#E8EDF2` | Primary text |
+| `muted` | `#9AA8B6` | Secondary text (≥ 4.5:1 on navy) |
+| `gold` | `#C6A45C` | Primary accent, CTAs, active states |
+| `gold-hi` | `#E6CF98` | Gold gradient highlight, hover |
+| `slab-t / slab-l / slab-r` | `#1B2F45 / #0F1F30 / #172B40` | Stack slab faces (top, left, right) |
+| `slab-gold-l / slab-gold-r` | `#7A6330 / #A08443` | Active slab side faces |
 
-Derived neutrals (hairlines, muted text) are produced from these with opacity, not new hex values. Muted text on white must still reach 4.5:1.
+Gradients are allowed only for: the gold slab face, the soft gold glow behind signature visuals (`rgba(198,164,92,.13)` radial), and the masked grid. No other gradient washes, no purple or blue neon, no glassmorphism except the sticky header blur.
 
-### 3.2 Typography (self-hosted, no Google Fonts request at runtime)
+### 3.2 Typography (self-hosted via `@fontsource-variable`, Latin subset, `font-display: swap`)
 
-- **Manrope** variable for headings, **Inter** variable for body. Install via `@fontsource-variable/*`, subset to Latin, `font-display: swap`, preload the two critical files.
-- Fluid type scale with `clamp()`, ratio about 1.2 on mobile to 1.25 on desktop. Define as tokens: `text-display`, `text-h1`, `text-h2`, `text-h3`, `text-body`, `text-small`.
-- Display and H1: Manrope 700 to 800, tight tracking (-0.02em), line-height 1.08 to 1.15.
-- Body: Inter 400, 17 to 18 px desktop, line-height 1.65, max line length 68ch.
-- Use sentence case everywhere. The slogan `ANCHOR | INNOVATE | EVOLVE` is the only tracked uppercase text and appears only in the hero and the footer.
-- Do not put a small uppercase eyebrow above every heading. Do not accent one word in a headline with colour or italics.
+- **Manrope** (600, 700, 800) for headings, buttons, labels. **Inter** (400, 500) for body.
+- Fluid scale with `clamp()`: display `clamp(2.6rem, 5.4vw, 4.9rem)` tight tracking (-0.03em) and line-height 1.04; h2 `clamp(2rem, 3.6vw, 3.25rem)`; h3 `clamp(1.25rem, 1.8vw, 1.5rem)`; body 1.0625 to 1.1875rem with line-height 1.65; max line length 68ch.
+- Sentence case everywhere. No all-caps labels except the wordmark subline ("LIMITED"). No small uppercase eyebrow above every heading. Do not highlight a single word in a headline with colour.
 
-### 3.3 Layout and shape
+### 3.3 Shape, spacing, layout
 
-- 12-column grid, container max 1200 px, 24 px gutters mobile, 32 px desktop. Spacing on an 8 px scale. Section padding `clamp(80px, 10vw, 144px)`.
-- Left-aligned text throughout. Centre alignment is only allowed for the footer legal line.
-- Shape language is sharp and architectural: border radius **2 px** on buttons and inputs, **0** on panels and bands. No pill shapes. No drop shadows. Structure comes from 1 px hairlines (graphite at 12 to 16% on light, white at 14% on navy) and from tonal bands.
-- No gradient washes, no glassmorphism except the sticky header blur (see 3.5), no stock-illustration look, no emoji.
-- Numbered markers are only allowed where the content is a real sequence. The six core values are not a sequence. Do not number them.
-- Boldness is spent in exactly one place: the **hero**. Everything else stays quiet and disciplined.
+- Container max 1240 px, 20 px side padding on mobile, 28 px on desktop. 8 px spacing scale. Section padding `clamp(72px, 9vw, 136px)`.
+- Radius scale: **buttons and inputs and chips 12 px, cards and panels 20 px, large media 24 px.** Nothing sharper, nothing pill-shaped.
+- Borders are 1 px `line`. No generic drop shadows. The only glow is the gold glow on an active slab.
+- Cards are allowed where content is a set of parallel items (services, principles). Vary the card sizes in a bento grid so the page does not look like identical boxes.
+- Numbered markers only where the content is a real sequence (the process).
+- Left-aligned text by default. Centre only the final call-to-action band.
 
-### 3.4 Logo usage (assets are in `src/assets/brand/`)
+### 3.4 Buttons
 
-| File | Use |
-|---|---|
-| `plint-logo-horizontal.png/.webp` | Header (light background), OG image, print |
-| `plint-logo-horizontal-reversed.png` | Dark backgrounds |
-| `plint-emblem.png/.webp` | Hero visual, favicon source |
-| `favicons/*`, `og-image.png` | Wire into `index.html` and the web manifest |
+Primary: gold fill, navy text, Manrope 700, 12 px radius, min height 48 px (40 px in the header), hover `gold-hi`. Secondary: transparent, `rgba(255,255,255,.28)` border, hover gold border and gold text. Focus: 2 px gold outline, 3 px offset. Transitions 150 ms.
 
-Rules: never recolour, stretch, rotate, outline or add effects to the logo. Minimum clear space equals the height of the top plinth block. Minimum rendered height 32 px for the horizontal lockup. The emblem's near-black faces lose contrast on navy, so on a navy surface the lockup must sit on a `stone` plate (padding 16 px) or the page uses the reversed lockup with the plate. Always supply intrinsic `width`/`height`, `alt="PLINT LIMITED"`, and `fetchpriority="high"` for the hero image only.
+### 3.5 Logo usage
 
-The supplied logo files are raster. Request SVG masters from the client and swap them in when received; keep file names stable so only the assets change.
+Assets are in `public/brand/` (from `plint-logo-pack`). The supplied logos are raster and their near-black slab faces disappear on navy, so:
+- **Header and footer** use the `PlintMark` SVG component (a small stepped emblem generated with the slab function from the prototype, plus the text wordmark "PLINT" in Manrope 800 with "LIMITED" beneath in 0.62rem Manrope 600, letter-spacing 0.42em, muted). Replace with the official SVG when the client supplies it.
+- **Favicons, apple-touch icon, web manifest, Open Graph image, JSON-LD logo** use the supplied files.
+- Never stretch, rotate, outline or recolour the supplied raster logos.
 
-### 3.5 Motion (restrained, per the proposal)
+## 4. Motion system
 
-Motion exists only to confirm an action or to orient. Allowed, and nothing else:
+Motion must feel expensive and calm: smooth, purposeful, never busy. Animate only `transform` and `opacity` (plus the SVG fill transitions already in the prototype). Easing default `cubic-bezier(.2,.7,.2,1)`.
 
-1. **One hero entrance** on first load: headline block and emblem fade in with a 12 px rise, 500 to 600 ms, `cubic-bezier(.2,.7,.2,1)`, emblem delayed 120 ms. Plays once. No looping, no parallax, no scroll-jacking, no cursor effects, no count-ups, no per-section reveal animations.
-2. Header: transparent at top, solid `white` with a 1 px hairline after 8 px of scroll. 150 ms colour/border transition.
-3. Nav active-section indicator: a 2 px gold underline that moves between links, 200 ms.
-4. Hover and focus on links and buttons: 150 ms colour or underline change. Buttons: navy fill, 1 px gold border; on hover gold fill with navy text.
-5. Contact form: inline validation messages and the submit state change (idle, sending, success, error). Success replaces the form with a confirmation block, 200 ms fade.
-6. Mobile menu and legal dialogs: 180 ms fade/slide.
+**Allowed motion (and only this):**
+1. **Hero stack:** exactly as in the prototype: layers drop in bottom to top (900 ms, 160 ms stagger), gold highlight cycles every 3.4 s until the user interacts, pointer parallax (translateX only, per-layer factor), hover/focus/tap selects a layer, caption cross-fades. Hero copy rises 16 px and fades with 100 ms stagger.
+2. **Smooth scroll:** Lenis (duration about 1.1, default easing), integrated with GSAP's ticker. Disabled under reduced motion, on touch devices keep native scroll. Anchor links use Lenis `scrollTo` with header offset.
+3. **Section reveals:** headings and paragraphs rise 24 px and fade in once when entering the viewport (700 ms, 80 ms stagger between lines or items). Implemented by one shared `[plintReveal]` directive using ScrollTrigger. No re-triggering, no parallax on text.
+4. **Bento spotlight:** on service cards a soft gold radial highlight follows the pointer (CSS variables `--mx`, `--my`, updated in `pointermove`, throttled with rAF). Pointer devices only.
+5. **Process timeline:** the vertical (mobile) or horizontal (desktop) line draws as the user scrolls through it (scrubbed `scaleY`/`scaleX`), and each step activates when reached.
+6. **Stack echo on the Home "what we do" section:** a scroll-linked version of the stack where scrolling through the section lights the layers one by one (ScrollTrigger scrub, same slab component).
+7. **Page transitions:** View Transitions API on route changes (`withViewTransitions()`), a 250 ms cross-fade. Fallback is no animation.
+8. **UI feedback:** header solid state after 8 px of scroll, nav underline on hover/active, button and link hovers, mobile menu open/close (180 ms), command palette open/close, form step transitions (220 ms slide + fade), success state.
+9. **Toolkit strip:** a slow horizontal marquee (60 s loop) that pauses on hover and focus and is static under reduced motion.
 
-Everything is wrapped so `prefers-reduced-motion: reduce` disables transforms and shortens fades to 0 ms. Animate only `opacity` and `transform`. Smooth anchor scrolling uses CSS `scroll-behavior: smooth` guarded by the reduced-motion query, with `scroll-margin-top` equal to the header height.
+Not allowed: custom cursors, magnetic buttons, parallax backgrounds, tilt effects on cards, counters, typewriter text, looping decorative animation other than the marquee and the hero highlight cycle, scroll hijacking beyond Lenis smoothing, any animation on page load beyond the hero.
 
-## 4. Information architecture
+**Rules:** `prefers-reduced-motion: reduce` disables Lenis, all transforms, the cycle and the marquee, and everything renders in its final state. Initial hidden states for reveals are applied only after JS runs (add `js-anim` class to `<html>` in the browser), so the prerendered HTML is fully visible. Kill all ScrollTriggers and tickers on destroy through `DestroyRef`. Call `ScrollTrigger.refresh()` after fonts load. Never animate layout properties. Respect a 60 fps budget: no more than 12 simultaneously animating elements.
 
-Header: logo left; links right: **Home, About, Corporate Information, Contact**. Sticky. Collapses to a menu button under 768 px (accessible disclosure: `aria-expanded`, focus management, Esc closes, focus returns to the trigger).
+## 5. Responsive requirements (mobile-first, mandatory)
 
-Sections, in order, each a `<section>` with an `id` and an `aria-labelledby` heading:
+- Build mobile first. Test widths: 360, 390, 430, 768, 1024, 1280, 1440, 1920. No horizontal scroll at any width, ever.
+- Breakpoints: 520, 900, 1200. Header collapses to a menu button at 900 px (disclosure with `aria-expanded`, Esc closes, closes on link tap and on resize, focus returns to the button).
+- Use `100svh`, never `100vh`. Honour `env(safe-area-inset-*)` for the fixed/sticky header and the bottom of the page.
+- Touch targets at least 44 px. Every hover interaction has a tap and keyboard equivalent.
+- The hero stack adapts like the prototype: under 900 px its SVG labels and leader lines are hidden, the viewBox is cropped to the stack (`10 185 400 380`), and four chips under the stack select the layers.
+- Bento grids reflow 3 columns, 2 columns, 1 column. Tables and wide content scroll inside their own container.
+- Fluid type via `clamp()`; check that the H1 never overflows at 360 px. CTA button pairs go full width under 520 px.
+- Images and SVGs have intrinsic dimensions or `aspect-ratio` to prevent layout shift.
 
-| id | Section | Band |
-|---|---|---|
-| `home` | A. Hero | `stone` with emblem |
-| `about` | B. About us | `white` |
-| `vision` | C. Vision, mission and core values | `navy` |
-| `corporate-information` | D. Corporate information | `stone` |
-| `contact` | E. Contact | `white` |
-| footer | Corporate footer | `navy` |
+## 6. Pages and content
 
-Nav highlights "About" for sections B and C. Scroll-spy uses `IntersectionObserver`, not scroll listeners.
+Routes (all prerendered): `/`, `/services`, `/services/:slug`, `/about`, `/contact`, `/privacy`, `/terms`, and a 404. Each route sets its own title, description, canonical and Open Graph tags.
 
-### Hero layout
-Two-column on desktop (text 7 cols, emblem 5 cols), stacked on mobile with the emblem below the text. Contains: the slogan line, the H1, the approved introduction, one primary button "About us" (anchor to `#about`). The emblem is large, anchored to the baseline of the text block, and sits on a faint architectural construction: two or three 1 px hairlines forming an isometric grid behind it, drawn in inline SVG at low opacity. No photography is required for launch. An optional image slot is controlled by config and is off by default.
+**Header:** `PlintMark` left; links Services, How we work (anchors to `/#process`), About, Contact; right: "Start a project" (primary, 40 px). Sticky, transparent then solid with blur after 8 px of scroll. Active-route underline in gold. **Command palette** on Ctrl/Cmd+K and a visible "Search" button on desktop: jump to any page or service, accessible `dialog` with listbox semantics.
 
-### About layout
-Editorial two-column: a narrow left column with the section heading, a wide right column with the two story paragraphs. Pull the sentence about the plinth into a larger lead paragraph. No cards.
+### 6.1 Home (`/`)
+1. **Hero** (reference prototype). H1: "We build the foundations software runs on." Lede: "PLINT designs and engineers web, mobile and cloud software for organisations that need it to work on day one and keep working as they grow." CTAs: "Start a project" (to `/contact`) and "How we work" (to `#process`).
+2. **Toolkit strip:** "Our toolkit" followed by the items in `toolkit.ts` (Angular, .NET, Python, PostgreSQL, React Native, Docker, Cloudflare; confirm with client).
+3. **What we do** (scroll-linked stack echo). Heading: "Every product stands on layers most people never see." Body: "We design all of them together, so what you ship is stable underneath and effortless on top." The four layer descriptions are the same as in the hero.
+4. **Services bento:** heading "What we build". Five cards linking to service pages (see 6.2), sizes varied (one wide, one tall). Each card has the service name, one sentence and a small CSS-drawn visual (abstract UI mock: dashboard bars, phone outline, pipeline nodes, chat bubble, table rows), built with divs/SVG, no images.
+5. **Process** (`#process`): heading "How we work". Five sequential steps with numbers: Discover, Design, Build, Launch, Support (copy below), scrubbed timeline line.
+6. **Why PLINT:** four principles in a two-column layout (see below).
+7. **Selected work:** rendered only if `work.ts` has at least one entry; otherwise the section does not exist. No fake projects.
+8. **Closing call to action band** (centred): "Have a product in mind?" / "Tell us what you are building and we will reply by email." / primary "Start a project".
 
-### Vision, mission and values layout (navy band)
-Top: Vision and Mission side by side, large type, separated by a vertical hairline. Below: the philosophy statement as a single wide paragraph. Below that: the six core values as a ruled definition list in two columns (value name in Manrope 600, principle in Inter), hairline between rows. No icons, no cards, no hover lift.
+**Process copy:**
+- Discover: We learn your goals, users and constraints, then write down what success looks like.
+- Design: Flows, prototypes and a visual system you can react to before we build.
+- Build: Short delivery cycles with working software you can test every week.
+- Launch: Testing, security review, deployment and a full handover of what we built.
+- Support: Monitoring, fixes and planned improvements after go-live.
 
-### Corporate information layout
-A formal registry panel: `stone` surface, 1 px graphite hairline border, a header row reading "Official corporate registry", then label/value rows as a semantic `<dl>`. If a company profile PDF is configured, show a secondary download button; otherwise render nothing (no disabled button, no placeholder text).
+**Why PLINT copy:**
+- Foundations first: We settle architecture, data and security before screens, so the product can grow without a rewrite.
+- Plain communication: You get clear scope, honest timelines and regular demos, with no jargon.
+- Secure by default: Authentication, access control, backups and logging are part of every build, not extras.
+- Built to be owned: Clean code, documentation and full source ownership, so you are never locked in.
 
-### Contact layout
-Left: corporate details (email as `mailto:`, website, registered address). Right: the enquiry form. The registered address is a config value; while it is `null`, omit the address row completely. Never ship the text "To be confirmed".
+### 6.2 Services (`/services`, `/services/:slug`)
+Index: the same five services as larger rows. Detail pages (generated from `services.ts`) each contain: short intro, "What we deliver" (4 items), "Where it fits" (2 to 3 sentences), the stack layers it touches (highlighted slabs in a small static stack), and a call-to-action band.
 
-### Footer
-Navy. Lockup on a `stone` plate, slogan, official email, dynamic copyright year (`© {year} PLINT LIMITED. RC 10027650.`), and buttons that open the **Privacy Policy** and **Terms of Use** in native `<dialog>` modals.
+| Slug | Name | Card sentence | Deliverables |
+|---|---|---|---|
+| `custom-software` | Custom software | Platforms, portals and internal tools built around how your organisation actually works. | Discovery and requirements; Architecture and data model; Role-based web platform; Documentation and handover |
+| `web-and-mobile-apps` | Web and mobile apps | Fast, accessible web applications and Android and iOS apps, from prototype to production. | Product design and prototypes; Responsive web application; Android and iOS apps; App store release support |
+| `cloud-and-devops` | Cloud and DevOps | Reliable hosting, automated deployments, monitoring and backups. | Cloud setup and migration; CI/CD pipelines; Monitoring and alerting; Backup and recovery planning |
+| `ai-and-automation` | AI and automation | Practical automation that removes repetitive work. | Workflow automation; Document processing; Assistants and search over your data; Reporting automation |
+| `enterprise-systems` | Enterprise systems | Business management systems for inventory, procurement, sales, finance and reporting. | Process mapping; Modular business system; Integrations and data import; Training and support |
 
-## 5. Approved copy (use verbatim; never paraphrase)
+Write the "Where it fits" copy in the same plain, specific voice. No superlatives, no statistics, no client claims.
 
-**Slogan:** ANCHOR | INNOVATE | EVOLVE
-**Tagline:** A Foundation for What's Next.
+### 6.3 About (`/about`)
+- Heading "Who we are". Story (verbatim from the company): "PLINT LIMITED is a Nigerian incorporated company established with a vision for enterprise, innovation and sustainable growth. We believe that meaningful progress begins with strong foundations—built around integrity, purposeful thinking, responsible business practices, and the continuous pursuit of opportunities."
+- Lead paragraph (verbatim): "The name PLINT is inspired by the architectural concept of a plinth—a strong, load-bearing base engineered to support something greater. Established with this philosophy at its core, PLINT LIMITED exists to build with purpose, grow with direction, and create possibilities that extend beyond today."
+- Vision: "To build a respected and enduring company recognised for integrity, enterprise, innovation, and meaningful contribution to sustainable progress."
+- Mission: "To pursue meaningful opportunities, build lasting relationships, and create value through responsible business practices, purposeful innovation, and a commitment to excellence."
+- Philosophy: "We believe that strong foundations create lasting possibilities. Operating with long-term discipline, we remain focused on building a resilient company with the clarity and capacity to evolve with changing opportunities."
+- Six values as a ruled list (name + sentence; no numbers, no icons): Integrity: We believe in honesty, transparency, and doing what is right. Excellence: We pursue quality, professionalism, and continuous improvement in everything we undertake. Innovation: We embrace new ideas, creative thinking, and opportunities for positive change. Responsibility: We value accountability and recognise the importance of responsible decisions. Trust: We value relationships built on reliability, mutual respect, and confidence. Growth: We believe in continuous development, learning, and building for the future.
+- **Company information** panel (`panel` surface, 20 px radius, `<dl>`): Company name PLINT LIMITED; RC number 10027650; Legal structure Private Company Limited by Shares; Country of incorporation Federal Republic of Nigeria; Email info@plintlimited.com; Website www.plintlimited.com; Registered address (only rendered if configured).
+- Slogan "ANCHOR | INNOVATE | EVOLVE" appears once, in the About page, as a closing line in tracked small caps, with "A Foundation for What's Next."
 
-**Hero H1:** Strong foundations create lasting possibilities.
-**Hero introduction:** PLINT LIMITED is a Nigerian incorporated company established with a forward-looking vision for enterprise, innovation and sustainable growth. We believe in strong foundations, purposeful thinking and creating lasting possibilities.
+### 6.4 Contact (`/contact`)
+Left column: heading "Start a project", a short line "Tell us what you need. We reply by email.", the company email as a `mailto:` link, the website, and the registered address if configured. Right column: the multi-step form (section 7).
 
-**About, heading:** Who we are
-**About, paragraph 1:** PLINT LIMITED is a Nigerian incorporated company established with a vision for enterprise, innovation and sustainable growth. We believe that meaningful progress begins with strong foundations—built around integrity, purposeful thinking, responsible business practices, and the continuous pursuit of opportunities.
-**About, paragraph 2 (lead style):** The name PLINT is inspired by the architectural concept of a plinth—a strong, load-bearing base engineered to support something greater. Established with this philosophy at its core, PLINT LIMITED exists to build with purpose, grow with direction, and create possibilities that extend beyond today.
+### 6.5 Footer
+`PlintMark` and wordmark, the slogan in tracked small caps, nav links, service links, email, "© {year} PLINT LIMITED. RC 10027650." and links to Privacy and Terms (routes).
 
-**Vision:** To build a respected and enduring company recognised for integrity, enterprise, innovation, and meaningful contribution to sustainable progress.
-**Mission:** To pursue meaningful opportunities, build lasting relationships, and create value through responsible business practices, purposeful innovation, and a commitment to excellence.
-**Philosophy and outlook:** We believe that strong foundations create lasting possibilities. Operating with long-term discipline, we remain focused on building a resilient company with the clarity and capacity to evolve with changing opportunities.
+### 6.6 Legal pages
+`/privacy` and `/terms` as readable typographic pages (max 68ch), content in `privacy.ts` and `terms.ts`, written in plain English for a Nigerian company. Privacy must reference the Nigeria Data Protection Act 2023, state what the contact form collects and why, that submissions are processed by a form-delivery provider (Web3Forms) and forwarded to the company mailbox, retention, and data subject rights, with info@plintlimited.com as the contact. Header comment in each file: `DRAFT: requires review by PLINT LIMITED counsel before launch.`
 
-**Core values**
-- Integrity: We believe in honesty, transparency, and doing what is right.
-- Excellence: We pursue quality, professionalism, and continuous improvement in everything we undertake.
-- Innovation: We embrace new ideas, creative thinking, and opportunities for positive change.
-- Responsibility: We value accountability and recognise the importance of responsible decisions.
-- Trust: We value relationships built on reliability, mutual respect, and confidence.
-- Growth: We believe in continuous development, learning, and building for the future.
+## 7. Contact form (no backend)
 
-**Registry**
-- Company name: PLINT LIMITED
-- RC number: 10027650
-- Legal structure: Private Company Limited by Shares
-- Country of incorporation: Federal Republic of Nigeria
-- Official email: info@plintlimited.com
-- Website: www.plintlimited.com
-- Registered address: *(config, currently unset)*
+- **Delivery:** the form posts JSON to `https://api.web3forms.com/submit` with a public `access_key` from `environment.ts` (the key is created for info@plintlimited.com in the Web3Forms dashboard; restrict it to the production domain there). Fields sent: `access_key`, `subject` ("New project enquiry from {name}"), `from_name`, `name`, `email`, `company`, `phone`, `service`, `budget`, `timeline`, `message`, `botcheck` (honeypot). No server code in this repo.
+- **Fallback:** if the request fails or times out (15 s), show the error state with a prefilled `mailto:info@plintlimited.com` link containing the entered subject and message.
+- **Steps (three, with a progress indicator and "Back"):**
+  1. What do you need? Single-select chips: Custom software, Web or mobile app, Cloud and DevOps, AI and automation, Enterprise system, Something else.
+  2. Scope: budget range (select: Not sure yet, plus ranges from `contact.config.ts`) and timeline (select: As soon as possible, 1 to 3 months, 3 to 6 months, Flexible).
+  3. Details: Full name (required), Email address (required), Company (optional), Phone (optional), Message (required, 10 to 3000 chars). Button "Send enquiry".
+- Typed reactive forms, per-step validation, validate on blur then on input after the first error, errors linked with `aria-describedby` and announced politely, first invalid field focused. Honeypot hidden (`aria-hidden`, `tabindex=-1`, `autocomplete=off`), minimum fill time 3 s, client cooldown of 30 s after a success.
+- States: idle, sending ("Sending…", disabled, `aria-busy`), success (form replaced by a confirmation block that gets focus; copy: "Enquiry sent. We will reply to the email address you provided."), error ("Your enquiry was not sent. Check your connection and try again, or email info@plintlimited.com.").
+- Never log form contents. Inputs: 12 px radius, 48 px min height, `panel` background, 1 px `line` border, gold focus ring.
 
-**Contact form copy (follow the UX-writing rules below):**
-Heading "Send us an enquiry". Fields: Full name, Email address, Subject, Message. Button "Send enquiry". Success: "Enquiry sent. We will reply to the email address you provided." Error: "Your enquiry was not sent. Check your connection and try again, or write to info@plintlimited.com."
+## 8. SEO, security, hosting
 
-**UX writing rules:** plain verbs, sentence case, active voice, buttons say exactly what happens, errors state what happened and what to do and never apologise, no exclamation marks, no marketing filler.
+- Per-route `Title`/`Meta`: titles like "Cloud and DevOps | PLINT LIMITED"; descriptions under 160 chars; canonical; Open Graph and Twitter tags with `og-image.png`; `theme-color` `#07111B`.
+- JSON-LD: `Organization` (name, legalName, url, email, logo, identifier "RC 10027650") and `WebSite`.
+- `robots.txt`, `sitemap.xml` generated from the route list, semantic HTML, one `h1` per page.
+- Hosting: Cloudflare Pages (static). `public/_headers`: CSP `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com; frame-ancestors 'none'`, plus `X-Content-Type-Options`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, HSTS, immutable caching for hashed assets.
 
-## 6. Contact form engineering
+## 9. Config and structure
 
-- Fields: full name (required, 2 to 80), email (required, valid), subject (required, 3 to 120), message (required, 10 to 3000). Reactive, typed forms. Validate on blur, then on input after first error. Errors are linked with `aria-describedby`, announced with `aria-live="polite"`.
-- Anti-spam: hidden honeypot field, minimum fill time (reject under 3 s), server-side rate limit per IP, strict length caps, header-injection-safe fields.
-- Transport: `POST` JSON to the endpoint in `environment.contactEndpoint`. Default implementation is a **Cloudflare Pages Function** at `functions/api/contact.ts` that validates again server-side and sends the email to `info@plintlimited.com` through Resend (API key in an environment secret, never in the repo). Return `{ ok: true }` or `{ ok: false, error }` with correct status codes.
-- Never log message bodies. Never expose the destination address handling to the client beyond what is already public.
-
-## 7. SEO, metadata, security
-
-- Semantic HTML5, one `h1`, ordered headings, landmarks (`header`, `nav`, `main`, `footer`).
-- `<title>`: "PLINT LIMITED | Anchor. Innovate. Evolve." Unique meta description (under 160 chars), canonical URL, Open Graph and Twitter tags using `og-image.png`, `theme-color` `#07111B`, favicon set + `site.webmanifest`.
-- JSON-LD `Organization` (name, legalName, url, email, logo, identifier RC 10027650). Add `address` only when configured.
-- `sitemap.xml`, `robots.txt`.
-- Security headers via Cloudflare `_headers`: strict CSP (self only, plus the contact endpoint), `X-Content-Type-Options`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` minimal, HSTS, frame-ancestors none. No third-party scripts, no analytics at launch.
-
-## 8. Legal modals
-
-Privacy Policy and Terms of Use are real, readable documents stored as typed content files and rendered in accessible `<dialog>` elements (focus trap, Esc to close, labelled, scrollable body, focus returns to the trigger). Draft them in plain English for a Nigerian private company: the Privacy Policy must reference the Nigeria Data Protection Act 2023, state what the enquiry form collects, why, retention, and the data subject's rights, with `info@plintlimited.com` as the contact. Mark both files with a header comment: `DRAFT: requires review by PLINT LIMITED counsel before launch.`
-
-## 9. Config (single typed file `src/app/core/site.config.ts`)
-
-Holds: company name, RC number, legal structure, country, email, website URL, slogan, `registeredAddress: string | null`, `profilePdfUrl: string | null`, `heroImage: { src: string; alt: string } | null`. Components read from here; nothing else hardcodes these.
-
-## 10. Project structure
+`src/app/core/site.config.ts`: name, legal name, RC number, email, website, slogan, `registeredAddress: string | null`. `environment.ts`: `web3formsKey`. `content/`: `copy.ts`, `services.ts`, `process.ts`, `principles.ts`, `values.ts`, `toolkit.ts`, `work.ts`, `privacy.ts`, `terms.ts`, `contact.config.ts`.
 
 ```
 src/app/
-  core/            site.config.ts, seo.service.ts, scroll-spy.service.ts
-  content/         copy.ts, values.ts, registry.ts, privacy.ts, terms.ts
-  layout/          site-header, site-footer, mobile-menu
-  sections/        hero, about, vision, corporate-info, contact
-  shared/          button, legal-dialog, form-field, reveal-hero (directive)
-  styles/          tokens in styles.css (@theme), base, utilities
-functions/api/contact.ts
-public/            brand assets, robots.txt, sitemap.xml, site.webmanifest, _headers
+  core/       site.config.ts, seo.service.ts, motion.service.ts (GSAP/Lenis, SSR-safe), palette.service.ts
+  content/    typed content files listed above
+  layout/     site-header, site-footer, mobile-menu, command-palette
+  shared/     plint-mark, layer-stack (slab renderer + selection), button, section-heading,
+              reveal.directive.ts, spotlight.directive.ts, legal-page, form-field
+  pages/      home/, services/, service-detail/, about/, contact/, privacy/, terms/, not-found/
+  styles/     tokens and base in styles.css
+public/       brand/, robots.txt, sitemap.xml, site.webmanifest, _headers
+reference/    plint-hero-prototype.html
 ```
 
-## 11. Definition of done (every phase)
+## 10. Definition of done (every phase)
 
-1. `ng build` succeeds with zero warnings; `ng lint` and `tsc --noEmit` clean.
-2. No hardcoded hex outside the token file. No inline styles except computed layout values.
-3. Checked visually at 360, 768, 1280 and 1920 px wide, and in keyboard-only mode.
-4. A short report: what changed, files touched, anything intentionally deferred.
-5. Nothing outside the scope of the phase was modified.
+1. `ng build` passes with zero warnings. Lint and `tsc --noEmit` clean.
+2. No hex values outside the token file. No hardcoded copy in templates.
+3. Checked visually and by keyboard at 360, 390, 768, 1024, 1440 and 1920 px. No horizontal scroll. Screenshots reviewed.
+4. Motion matches section 4 exactly and is fully disabled under reduced motion.
+5. The page renders correctly with JavaScript disabled (prerendered HTML readable).
+6. A short report: what changed, files touched, what was deferred, and a one-paragraph self-critique against the quality bar.
+7. Nothing outside the phase scope was modified.

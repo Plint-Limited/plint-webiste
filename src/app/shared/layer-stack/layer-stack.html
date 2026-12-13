@@ -1,0 +1,56 @@
+<svg
+  class="stack"
+  [class.stack--has-active]="hasActive()"
+  [attr.viewBox]="viewBox()"
+  preserveAspectRatio="xMidYMid meet"
+  [style.aspect-ratio]="aspectRatio()"
+  role="group"
+  [attr.aria-label]="label()"
+  [style.--px]="pointerOffset()"
+>
+  <defs>
+    <linearGradient [attr.id]="gradientId" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" class="gold-stop gold-stop--hi" />
+      <stop offset="1" class="gold-stop" />
+    </linearGradient>
+  </defs>
+
+  @for (layer of visuals(); track layer.id; let i = $index) {
+    <g class="layer-enter" [style.--i]="i">
+      <g class="layer-par" [style.--k]="layer.parallaxFactor">
+        <g
+          #tier
+          class="tier"
+          [class.tier--active]="isActive(i, layer)"
+          [attr.tabindex]="interactive() ? 0 : null"
+          [attr.role]="interactive() ? 'button' : null"
+          [attr.aria-label]="interactive() ? layer.name + '. ' + layer.description : null"
+          (pointerenter)="onPointerEnter(i)"
+          (pointerleave)="onPointerLeave()"
+          (focus)="onFocus(i)"
+          (blur)="onBlur()"
+          (click)="onClick(i)"
+          (keydown)="onKeydown($event, i)"
+        >
+          <polygon class="face face--right" [attr.points]="layer.faces.right" />
+          <polygon class="face face--left" [attr.points]="layer.faces.left" />
+          <polygon
+            class="face face--top"
+            [attr.points]="layer.faces.top"
+            [style.fill]="isActive(i, layer) ? goldFill() : null"
+          />
+          <line
+            class="leader"
+            [attr.x1]="layer.leaderStartX"
+            [attr.y1]="layer.leaderY"
+            [attr.x2]="leaderEndX"
+            [attr.y2]="layer.leaderY"
+          />
+          <text class="label" [attr.x]="layer.labelX" [attr.y]="layer.labelY">
+            {{ layer.name }}
+          </text>
+        </g>
+      </g>
+    </g>
+  }
+</svg>

@@ -1,0 +1,275 @@
+<main class="container-site contact section-space" aria-labelledby="contact-heading">
+  <section class="contact-details pt-2">
+    <h1 id="contact-heading" class="contact-details__heading text-h2 font-display">
+      {{ page.heading }}
+    </h1>
+    <p class="contact-details__intro mt-6 max-w-[38ch] text-muted">{{ copy.intro }}</p>
+
+    <dl class="contact-details__list">
+      <div class="contact-details__item border-b border-line py-4">
+        <dt class="text-muted text-sm">{{ copy.labels.email }}</dt>
+        <dd class="mt-1">
+          <a class="interactive-link" [href]="mailto">{{ siteConfig.email }}</a>
+        </dd>
+      </div>
+      <div class="contact-details__item border-b border-line py-4">
+        <dt class="text-muted text-sm">{{ copy.labels.website }}</dt>
+        <dd class="mt-1">
+          <a class="interactive-link" [href]="siteConfig.website" target="_blank" rel="noopener">
+            {{ websiteLabel }} <span class="sr-only">{{ copy.externalHint }}</span>
+          </a>
+        </dd>
+      </div>
+      @if (siteConfig.registeredAddress; as address) {
+        <div class="contact-details__item border-b border-line py-4">
+          <dt class="text-muted text-sm">{{ copy.labels.address }}</dt>
+          <dd class="mt-1">{{ address }}</dd>
+        </div>
+      }
+    </dl>
+  </section>
+
+  <section class="contact-form-panel" [attr.aria-label]="copy.formLabel">
+    @if (status() === 'success') {
+      <div
+        #successPanel
+        class="contact-success flex min-h-[280px] flex-col items-start justify-center gap-3.5"
+        tabindex="-1"
+        aria-labelledby="success-heading"
+      >
+        <span class="contact-success__mark" aria-hidden="true">✓</span>
+        <h2 id="success-heading" class="text-h3 font-display">{{ copy.success.heading }}</h2>
+        <p>{{ copy.success.body }}</p>
+      </div>
+    } @else {
+      <form [formGroup]="form" (ngSubmit)="submit()" [attr.aria-busy]="isSending()" novalidate>
+        <div class="contact-progress" aria-label="{{ copy.progressLabel }}">
+          <p class="contact-progress__counter mb-3 text-muted text-sm" aria-live="polite">
+            {{ stepCounter() }}
+          </p>
+          <ol class="contact-progress__steps">
+            @for (item of copy.steps; track item.label; let index = $index) {
+              <li
+                class="contact-progress__step flex min-w-0 items-center gap-2 text-muted text-sm"
+                [class.contact-progress__step--active]="step() === index + 1"
+                [class.contact-progress__step--complete]="step() > index + 1"
+                [attr.aria-current]="step() === index + 1 ? 'step' : null"
+              >
+                <span class="contact-progress__number" aria-hidden="true">{{ index + 1 }}</span>
+                <span>{{ item.label }}</span>
+              </li>
+            }
+          </ol>
+        </div>
+
+        <section
+          class="contact-step"
+          [class.contact-step--animate]="animateSteps()"
+          [attr.aria-labelledby]="'contact-step-heading-' + step()"
+        >
+          <h2
+            [id]="'contact-step-heading-' + step()"
+            class="contact-step__heading mb-6 text-h3 font-display"
+            tabindex="-1"
+          >
+            {{ currentStep().heading }}
+          </h2>
+
+          @if (step() === 1) {
+            <fieldset
+              class="service-group"
+              role="radiogroup"
+              aria-labelledby="contact-service-label"
+              aria-required="true"
+              [attr.aria-describedby]="needError() ? 'contact-need-message' : null"
+            >
+              <legend id="contact-service-label" class="service-group__legend">
+                {{ copy.serviceLegend }}
+              </legend>
+              <div class="service-options">
+                @for (need of needs; track need; let index = $index) {
+                  <label
+                    class="service-chip"
+                    [class.service-chip--selected]="form.controls.need.value === need"
+                  >
+                    <input
+                      class="service-chip__radio"
+                      type="radio"
+                      name="service"
+                      [id]="'contact-need-' + index"
+                      formControlName="need"
+                      [value]="need"
+                      [attr.aria-invalid]="needError() ? 'true' : 'false'"
+                      [attr.aria-describedby]="needError() ? 'contact-need-message' : null"
+                      (blur)="form.controls.need.markAsTouched()"
+                    />
+                    <span>{{ need }}</span>
+                  </label>
+                }
+              </div>
+              <p id="contact-need-message" class="contact-error mt-2" aria-live="polite">
+                {{ needError() }}
+              </p>
+            </fieldset>
+          } @else if (step() === 2) {
+            <div class="contact-fields grid gap-5">
+              <app-form-field
+                fieldId="contact-budget"
+                [label]="copy.fieldLabels.budget"
+                [error]="budgetError()"
+                [required]="true"
+              >
+                <select
+                  id="contact-budget"
+                  class="form-control"
+                  formControlName="budget"
+                  required
+                  [attr.aria-invalid]="budgetError() ? 'true' : 'false'"
+                  aria-describedby="contact-budget-message"
+                >
+                  <option value="" disabled>{{ copy.selectPlaceholders.budget }}</option>
+                  @for (budget of budgets; track budget) {
+                    <option [value]="budget">{{ budget }}</option>
+                  }
+                </select>
+              </app-form-field>
+
+              <app-form-field
+                fieldId="contact-timeline"
+                [label]="copy.fieldLabels.timeline"
+                [error]="timelineError()"
+                [required]="true"
+              >
+                <select
+                  id="contact-timeline"
+                  class="form-control"
+                  formControlName="timeline"
+                  required
+                  [attr.aria-invalid]="timelineError() ? 'true' : 'false'"
+                  aria-describedby="contact-timeline-message"
+                >
+                  <option value="" disabled>{{ copy.selectPlaceholders.timeline }}</option>
+                  @for (timeline of timelines; track timeline) {
+                    <option [value]="timeline">{{ timeline }}</option>
+                  }
+                </select>
+              </app-form-field>
+            </div>
+          } @else {
+            <div class="contact-fields contact-fields--details grid gap-5">
+              <app-form-field
+                fieldId="contact-name"
+                [label]="copy.fieldLabels.name"
+                [error]="nameError()"
+                [required]="true"
+              >
+                <input
+                  id="contact-name"
+                  class="form-control"
+                  type="text"
+                  autocomplete="name"
+                  formControlName="name"
+                  required
+                  [attr.aria-invalid]="nameError() ? 'true' : 'false'"
+                  aria-describedby="contact-name-message"
+                />
+              </app-form-field>
+
+              <app-form-field
+                fieldId="contact-email"
+                [label]="copy.fieldLabels.email"
+                [error]="emailError()"
+                [required]="true"
+              >
+                <input
+                  id="contact-email"
+                  class="form-control"
+                  type="email"
+                  autocomplete="email"
+                  formControlName="email"
+                  required
+                  [attr.aria-invalid]="emailError() ? 'true' : 'false'"
+                  aria-describedby="contact-email-message"
+                />
+              </app-form-field>
+
+              <app-form-field fieldId="contact-company" [label]="copy.fieldLabels.company">
+                <input
+                  id="contact-company"
+                  class="form-control"
+                  type="text"
+                  autocomplete="organization"
+                  formControlName="company"
+                  aria-describedby="contact-company-message"
+                />
+              </app-form-field>
+
+              <app-form-field fieldId="contact-phone" [label]="copy.fieldLabels.phone">
+                <input
+                  id="contact-phone"
+                  class="form-control"
+                  type="tel"
+                  autocomplete="tel"
+                  formControlName="phone"
+                  aria-describedby="contact-phone-message"
+                />
+              </app-form-field>
+
+              <app-form-field
+                fieldId="contact-message"
+                [label]="copy.fieldLabels.message"
+                [hint]="copy.hints.message"
+                [error]="messageError()"
+                [required]="true"
+              >
+                <textarea
+                  id="contact-message"
+                  class="form-control form-control--textarea"
+                  formControlName="message"
+                  required
+                  [attr.aria-invalid]="messageError() ? 'true' : 'false'"
+                  aria-describedby="contact-message-message"
+                  [attr.maxlength]="messageMax"
+                  rows="5"
+                ></textarea>
+              </app-form-field>
+            </div>
+
+            <div class="honeypot" aria-hidden="true">
+              <label for="contact-botcheck">{{ copy.honeypotLabel }}</label>
+              <input
+                id="contact-botcheck"
+                type="text"
+                formControlName="botcheck"
+                tabindex="-1"
+                autocomplete="off"
+              />
+            </div>
+          }
+        </section>
+
+        @if (status() === 'error') {
+          <p class="contact-submit-error mt-6">
+            {{ copy.error.lead
+            }}<a class="interactive-link" [href]="fallbackMailto()">{{ siteConfig.email }}</a
+            >{{ copy.error.tail }}
+          </p>
+        }
+        <p class="sr-only" aria-live="polite">{{ liveMessage() }}</p>
+
+        <div class="contact-actions mt-7">
+          @if (step() > 1) {
+            <app-button variant="secondary" (click)="back()">{{ copy.back }}</app-button>
+          }
+          @if (step() < totalSteps) {
+            <app-button (click)="next()">{{ copy.next }}</app-button>
+          } @else {
+            <app-button type="submit" [disabled]="isSending()">
+              {{ isSending() ? copy.sending : copy.submit }}
+            </app-button>
+          }
+        </div>
+      </form>
+    }
+  </section>
+</main>

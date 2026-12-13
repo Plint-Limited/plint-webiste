@@ -1,0 +1,51 @@
+<article class="legal" aria-labelledby="legal-title">
+  <div class="container-site">
+    <div class="legal__frame">
+      <header class="legal__header">
+        <p class="legal__meta">
+          {{ document().updatedLabel }}
+          <time [attr.datetime]="document().updatedIso">{{ document().updated }}</time>
+        </p>
+        <h1 id="legal-title" class="legal__title">{{ document().title }}</h1>
+        <p class="legal__intro">{{ document().intro }}</p>
+      </header>
+
+      <div class="legal__body">
+        @for (section of document().sections; track section.heading; let index = $index) {
+          @if (section.level === 2) {
+            <h2 class="legal__heading" [id]="'legal-section-' + index">{{ section.heading }}</h2>
+          } @else {
+            <h3 class="legal__subheading" [id]="'legal-section-' + index">
+              {{ section.heading }}
+            </h3>
+          }
+
+          @for (paragraph of section.paragraphs; track $index) {
+            <p class="legal__paragraph">{{ paragraph }}</p>
+          }
+
+          @if (section.items.length > 0) {
+            <ul class="legal__list">
+              @for (item of section.items; track $index) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+          }
+        }
+
+        <section class="legal__contact" aria-labelledby="legal-contact-heading">
+          <h2 id="legal-contact-heading" class="legal__heading">
+            {{ document().contact.heading }}
+          </h2>
+          <p class="legal__paragraph">
+            {{ document().contact.before
+            }}<a class="interactive-link" [href]="'mailto:' + document().contact.email">{{
+              document().contact.email
+            }}</a
+            >{{ document().contact.after }}
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+</article>

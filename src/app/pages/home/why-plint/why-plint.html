@@ -1,0 +1,14 @@
+<section class="why section-space" aria-labelledby="why-heading">
+  <div class="container-site">
+    <app-section-heading headingId="why-heading" [heading]="copy.whyHeading" />
+
+    <div class="why__grid" plintReveal>
+      @for (principle of principles; track principle.name) {
+        <article class="why__item" plintRevealItem>
+          <h3 class="why__name">{{ principle.name }}</h3>
+          <p class="why__body">{{ principle.description }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>
