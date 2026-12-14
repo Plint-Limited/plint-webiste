@@ -5,11 +5,11 @@ import {
   ElementRef,
   afterNextRender,
   inject,
-  signal,
   viewChild,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { primaryAction, primaryNav } from '../../content/copy';
+import { MobileMenuService } from '../../core/mobile-menu.service';
 
 @Component({
   selector: 'app-mobile-menu',
@@ -23,11 +23,12 @@ import { primaryAction, primaryNav } from '../../content/copy';
 })
 export class MobileMenu {
   private readonly destroyRef = inject(DestroyRef);
+  private readonly menu = inject(MobileMenuService);
   private readonly menuButton = viewChild.required<ElementRef<HTMLButtonElement>>('menuButton');
 
   protected readonly navItems = primaryNav;
   protected readonly action = primaryAction;
-  protected readonly open = signal(false);
+  protected readonly open = this.menu.isOpen;
 
   constructor() {
     afterNextRender(() => {
@@ -44,7 +45,7 @@ export class MobileMenu {
   }
 
   protected toggle(): void {
-    this.open.update((open) => !open);
+    this.menu.toggle();
   }
 
   protected close(restoreFocus: boolean): void {
@@ -52,7 +53,7 @@ export class MobileMenu {
       return;
     }
 
-    this.open.set(false);
+    this.menu.close();
 
     if (restoreFocus) {
       this.menuButton().nativeElement.focus();

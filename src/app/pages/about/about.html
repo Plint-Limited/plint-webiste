@@ -96,21 +96,6 @@
             </dd>
           </div>
 
-          <div class="company-row" plintRevealItem>
-            <dt class="company-row__label">{{ copy.company.labels.website }}</dt>
-            <dd class="company-row__value">
-              <a
-                class="company-panel__link"
-                [href]="siteConfig.website"
-                target="_blank"
-                rel="noopener"
-              >
-                {{ websiteLabel }}
-                <span class="sr-only">{{ copy.company.externalHint }}</span>
-              </a>
-            </dd>
-          </div>
-
           @if (siteConfig.registeredAddress; as address) {
             <div class="company-row" plintRevealItem>
               <dt class="company-row__label">{{ copy.company.labels.address }}</dt>

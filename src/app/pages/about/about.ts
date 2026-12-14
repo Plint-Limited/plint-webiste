@@ -17,5 +17,4 @@ export class About {
   protected readonly siteConfig = siteConfig;
   protected readonly mailto = `mailto:${siteConfig.email}`;
   protected readonly slogan = siteConfig.slogan;
-  protected readonly websiteLabel = siteConfig.website.replace(/^https?:\/\//, '');
 }

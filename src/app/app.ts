@@ -9,10 +9,11 @@ import { SeoService } from './core/seo.service';
 import { CommandPalette } from './layout/command-palette/command-palette';
 import { SiteFooter } from './layout/site-footer/site-footer';
 import { SiteHeader } from './layout/site-header/site-header';
+import { WhatsappFab } from './shared/whatsapp-fab/whatsapp-fab';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, SiteHeader, CommandPalette, SiteFooter],
+  imports: [RouterOutlet, SiteHeader, CommandPalette, SiteFooter, WhatsappFab],
   templateUrl: './app.html',
   styleUrl: './app.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

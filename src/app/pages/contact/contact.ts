@@ -13,13 +13,23 @@ import {
 } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { contactConfig, contactCopy } from '../../content/contact.config';
-import { pageCopy } from '../../content/copy';
+import { contactActions, pageCopy } from '../../content/copy';
 import { ContactEnquiry, ContactService } from '../../core/contact.service';
 import { siteConfig } from '../../core/site.config';
 import { Button } from '../../shared/button/button';
 import { FormField } from '../../shared/form-field/form-field';
 
 type ContactStatus = 'idle' | 'sending' | 'success' | 'error';
+
+interface ContactChannel {
+  readonly id: 'whatsapp' | 'phone' | 'email';
+  readonly label: string;
+  readonly value: string;
+  readonly action: string;
+  readonly href: string;
+  readonly ariaLabel: string;
+  readonly external: boolean;
+}
 
 @Component({
   selector: 'app-contact',
@@ -44,8 +54,35 @@ export class Contact {
   protected readonly timelines = contactConfig.timelines;
   protected readonly messageMax = contactConfig.limits.messageMax;
   protected readonly totalSteps = contactCopy.steps.length;
-  protected readonly mailto = `mailto:${siteConfig.email}`;
-  protected readonly websiteLabel = siteConfig.website.replace(/^https?:\/\//, '');
+  protected readonly channels: readonly ContactChannel[] = [
+    {
+      id: 'whatsapp',
+      label: contactActions.whatsappDetail,
+      value: contactActions.whatsappLabel,
+      action: '',
+      href: siteConfig.whatsappHref,
+      ariaLabel: contactActions.whatsappAriaLabel,
+      external: true,
+    },
+    {
+      id: 'phone',
+      label: contactActions.phoneDetail,
+      value: siteConfig.phoneDisplay,
+      action: contactActions.phoneLabel,
+      href: siteConfig.telHref,
+      ariaLabel: contactActions.phoneAriaLabel,
+      external: false,
+    },
+    {
+      id: 'email',
+      label: contactActions.emailDetail,
+      value: siteConfig.email,
+      action: contactActions.emailLabel,
+      href: `mailto:${siteConfig.email}`,
+      ariaLabel: contactActions.emailAriaLabel,
+      external: false,
+    },
+  ];
 
   protected readonly form = this.formBuilder.group({
     need: ['', Validators.required],

@@ -61,6 +61,30 @@ export const footerNav: readonly NavItem[] = [
 
 export const skipLinkLabel = 'Skip to main content';
 
+export interface ContactActionsCopy {
+  readonly whatsappLabel: string;
+  readonly whatsappAriaLabel: string;
+  readonly phoneLabel: string;
+  readonly phoneAriaLabel: string;
+  readonly emailLabel: string;
+  readonly emailAriaLabel: string;
+  readonly whatsappDetail: string;
+  readonly phoneDetail: string;
+  readonly emailDetail: string;
+}
+
+export const contactActions = {
+  whatsappLabel: 'Chat on WhatsApp',
+  whatsappAriaLabel: 'Chat with PLINT on WhatsApp',
+  phoneLabel: 'Call us',
+  phoneAriaLabel: 'Call PLINT',
+  emailLabel: 'Email us',
+  emailAriaLabel: 'Email PLINT',
+  whatsappDetail: 'WhatsApp',
+  phoneDetail: 'Phone',
+  emailDetail: 'Email',
+} satisfies ContactActionsCopy;
+
 export interface PageCopy {
   readonly heading: string;
 }
@@ -87,12 +111,10 @@ export interface AboutCopy {
       readonly legalStructure: string;
       readonly country: string;
       readonly email: string;
-      readonly website: string;
       readonly address: string;
     };
     readonly legalStructure: string;
     readonly country: string;
-    readonly externalHint: string;
   };
   readonly closingLine: string;
 }
@@ -121,12 +143,10 @@ export const aboutCopy = {
       legalStructure: 'Legal structure',
       country: 'Country of incorporation',
       email: 'Email',
-      website: 'Website',
       address: 'Registered address',
     },
     legalStructure: 'Private Company Limited by Shares',
     country: 'Federal Republic of Nigeria',
-    externalHint: '(opens in a new tab)',
   },
   closingLine: "A Foundation for What's Next.",
 } satisfies AboutCopy;
@@ -159,7 +179,8 @@ export const pageMeta = {
   },
   contact: {
     title: 'Contact',
-    description: 'Tell us what you need. We reply by email. Start a project with PLINT LIMITED.',
+    description:
+      'Tell us what you need. Reach us on WhatsApp, by phone or by email, or send the form. Start a project with PLINT LIMITED.',
     path: '/contact',
   },
   privacy: {
@@ -185,7 +206,6 @@ export const footerCopy = {
   companyHeading: 'Company',
   servicesHeading: 'Services',
   contactHeading: 'Contact',
-  websiteLabel: 'Website',
   privacyLabel: 'Privacy',
   termsLabel: 'Terms',
 };

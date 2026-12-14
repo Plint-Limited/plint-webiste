@@ -65,7 +65,7 @@
   justify-content: space-between;
   gap: 8px 24px;
   padding-block: 20px;
-  padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(var(--fab-space) + 8px);
   border-top: 1px solid var(--color-line);
 }
 

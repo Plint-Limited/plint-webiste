@@ -1,0 +1,107 @@
+:host {
+  position: fixed;
+  right: calc(20px + env(safe-area-inset-right, 0px));
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 30;
+  display: block;
+  transition:
+    opacity 180ms var(--ease-plint),
+    visibility 180ms var(--ease-plint);
+}
+
+:host(.is-hidden) {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.fab {
+  position: relative;
+  display: grid;
+  width: 56px;
+  height: 56px;
+  place-items: center;
+  border-radius: 16px;
+  background-color: var(--color-whatsapp);
+  transition: transform 180ms var(--ease-plint);
+}
+
+.fab__glyph {
+  width: 30px;
+  height: 30px;
+  fill: var(--color-white);
+}
+
+.fab__label {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 10px);
+  padding: 8px 12px;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background-color: var(--color-panel);
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(6px, -50%);
+  transition:
+    opacity 180ms var(--ease-plint),
+    transform 180ms var(--ease-plint);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fab:hover .fab__label,
+  .fab:focus-visible .fab__label {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+}
+
+@media (min-width: 520px) {
+  :host {
+    right: calc(28px + env(safe-area-inset-right, 0px));
+    bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 519px) {
+  .fab {
+    width: 52px;
+    height: 52px;
+  }
+}
+
+/* Entry motion starts only once the browser adds js-anim; without it the
+   button is visible at once. Fill mode backwards keeps it hidden during the
+   delay and then plays the rise exactly once. */
+:host-context(html.js-anim) .fab {
+  animation: fab-in 250ms var(--ease-plint) 1.5s backwards;
+}
+
+@keyframes fab-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host-context(html.js-anim) .fab {
+    animation: none;
+  }
+
+  .fab,
+  .fab__label {
+    transition: none;
+  }
+}

@@ -1,5 +1,5 @@
 import { siteConfig } from '../core/site.config';
-import { pageMeta } from './copy';
+import { contactActions, pageMeta } from './copy';
 import { services } from './services';
 
 export interface CommandPaletteItem {
@@ -15,7 +15,7 @@ export const commandPaletteCopy = {
   triggerLabel: 'Search',
   triggerAriaLabel: 'Search pages and services',
   title: 'Search',
-  description: 'Jump to a page or service, or email us directly.',
+  description: 'Jump to a page or service, or contact us directly.',
   inputLabel: 'Search pages and services',
   placeholder: 'Type a page or service',
   resultsLabel: 'Search results',
@@ -23,8 +23,6 @@ export const commandPaletteCopy = {
   closeLabel: 'Close search',
   pageDetail: 'Page',
   serviceDetail: 'Service',
-  emailLabel: 'Email us',
-  emailDetail: 'Email',
   hint: 'Use the arrow keys to move through results and press Enter to open one.',
   shortcutHint: 'Ctrl K / Cmd K',
 } as const;
@@ -93,9 +91,25 @@ export const commandPaletteItems: readonly CommandPaletteItem[] = [
   ...pages,
   ...serviceItems,
   {
-    id: 'email-us',
-    label: commandPaletteCopy.emailLabel,
-    detail: commandPaletteCopy.emailDetail,
+    id: 'contact-whatsapp',
+    label: contactActions.whatsappLabel,
+    detail: contactActions.whatsappDetail,
+    path: null,
+    href: siteConfig.whatsappHref,
+    keywords: 'whatsapp chat message contact talk',
+  },
+  {
+    id: 'contact-phone',
+    label: contactActions.phoneLabel,
+    detail: contactActions.phoneDetail,
+    path: null,
+    href: siteConfig.telHref,
+    keywords: `phone call contact ${siteConfig.phoneDisplay} ${siteConfig.phoneE164}`,
+  },
+  {
+    id: 'contact-email',
+    label: contactActions.emailLabel,
+    detail: contactActions.emailDetail,
     path: null,
     href: `mailto:${siteConfig.email}`,
     keywords: `email contact message ${siteConfig.email}`,

@@ -131,6 +131,7 @@ export class SeoService {
       legalName: siteConfig.legalName,
       url: `${siteConfig.website}/`,
       email: siteConfig.email,
+      telephone: siteConfig.phoneE164,
       logo: `${siteConfig.website}/brand/plint-emblem.png`,
       identifier: siteConfig.rcNumber,
     };

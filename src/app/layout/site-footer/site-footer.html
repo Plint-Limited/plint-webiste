@@ -31,19 +31,34 @@
       <h2 class="footer-heading">{{ copy.contactHeading }}</h2>
       <ul class="footer-list">
         <li>
-          <a class="footer-link" [href]="mailto">{{ siteConfig.email }}</a>
+          <a
+            class="footer-link"
+            [href]="siteConfig.whatsappHref"
+            target="_blank"
+            rel="noopener noreferrer"
+            [attr.aria-label]="actions.whatsappAriaLabel"
+            >{{ actions.whatsappLabel }}</a
+          >
         </li>
         <li>
-          <a class="footer-link" [href]="siteConfig.website">{{ websiteLabel }}</a>
+          <a
+            class="footer-link"
+            [href]="siteConfig.telHref"
+            [attr.aria-label]="actions.phoneAriaLabel"
+            >{{ siteConfig.phoneDisplay }}</a
+          >
+        </li>
+        <li>
+          <a class="footer-link" [href]="mailto" [attr.aria-label]="actions.emailAriaLabel">{{
+            siteConfig.email
+          }}</a>
         </li>
       </ul>
     </div>
   </div>
 
   <div class="container-site footer-bottom">
-    <p class="footer-copy">
-      © {{ year }} {{ siteConfig.legalName }}. RC {{ siteConfig.rcNumber }}.
-    </p>
+    <p class="footer-copy">© {{ year }} {{ siteConfig.legalName }}.</p>
     <ul class="footer-legal">
       <li>
         <a class="footer-link" routerLink="/privacy">{{ copy.privacyLabel }}</a>

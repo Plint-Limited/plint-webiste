@@ -58,6 +58,8 @@
   --color-muted: #9aa8b6;
   --color-gold: #c6a45c;
   --color-gold-hi: #e6cf98;
+  /* The only non-brand colour: the floating WhatsApp button background. */
+  --color-whatsapp: #25d366;
   --color-slab-t: #1b2f45;
   --color-slab-l: #0f1f30;
   --color-slab-r: #172b40;
@@ -115,6 +117,8 @@
     --header-h: 4.5rem;
     /* Sticky header height plus the device safe area, used for anchor offsets. */
     --header-offset: calc(var(--header-h) + env(safe-area-inset-top, 0px));
+    /* Clearance for the floating WhatsApp button: 56px plus its 28px offset. */
+    --fab-space: calc(84px + env(safe-area-inset-bottom, 0px));
   }
 
   *,

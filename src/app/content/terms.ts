@@ -5,7 +5,7 @@ import type { LegalDocument } from './privacy';
 export const termsOfUse: LegalDocument = {
   title: 'Terms of Use',
   intro:
-    'These terms govern your use of the PLINT LIMITED website at www.plintlimited.com. By using the site, you agree to them. If you do not agree, please stop using the site.',
+    'These terms govern your use of the PLINT LIMITED website. By using the site, you agree to them. If you do not agree, please stop using the site.',
   updatedLabel: 'Last updated',
   updated: '13 December 2026',
   updatedIso: '2026-12-13',

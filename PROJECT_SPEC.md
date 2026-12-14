@@ -38,8 +38,11 @@ The official website of **PLINT LIMITED**, a Nigerian software company (RC 10027
 | `muted` | `#9AA8B6` | Secondary text (≥ 4.5:1 on navy) |
 | `gold` | `#C6A45C` | Primary accent, CTAs, active states |
 | `gold-hi` | `#E6CF98` | Gold gradient highlight, hover |
+| `whatsapp` | `#25D366` | Floating WhatsApp button background only |
 | `slab-t / slab-l / slab-r` | `#1B2F45 / #0F1F30 / #172B40` | Stack slab faces (top, left, right) |
 | `slab-gold-l / slab-gold-r` | `#7A6330 / #A08443` | Active slab side faces |
+
+`whatsapp` is the only non-brand colour and the only exception to "no hex values in components": it is defined once as a token and is used only by the floating WhatsApp button.
 
 Gradients are allowed only for: the gold slab face, the soft gold glow behind signature visuals (`rgba(198,164,92,.13)` radial), and the masked grid. No other gradient washes, no purple or blue neon, no glassmorphism except the sticky header blur.
 
@@ -148,14 +151,31 @@ Write the "Where it fits" copy in the same plain, specific voice. No superlative
 - Mission: "To pursue meaningful opportunities, build lasting relationships, and create value through responsible business practices, purposeful innovation, and a commitment to excellence."
 - Philosophy: "We believe that strong foundations create lasting possibilities. Operating with long-term discipline, we remain focused on building a resilient company with the clarity and capacity to evolve with changing opportunities."
 - Six values as a ruled list (name + sentence; no numbers, no icons): Integrity: We believe in honesty, transparency, and doing what is right. Excellence: We pursue quality, professionalism, and continuous improvement in everything we undertake. Innovation: We embrace new ideas, creative thinking, and opportunities for positive change. Responsibility: We value accountability and recognise the importance of responsible decisions. Trust: We value relationships built on reliability, mutual respect, and confidence. Growth: We believe in continuous development, learning, and building for the future.
-- **Company information** panel (`panel` surface, 20 px radius, `<dl>`): Company name PLINT LIMITED; RC number 10027650; Legal structure Private Company Limited by Shares; Country of incorporation Federal Republic of Nigeria; Email info@plintlimited.com; Website www.plintlimited.com; Registered address (only rendered if configured).
+- **Company information** panel (`panel` surface, 20 px radius, `<dl>`): Company name PLINT LIMITED; RC number 10027650; Legal structure Private Company Limited by Shares; Country of incorporation Federal Republic of Nigeria; Email info@plintlimited.com; Registered address (only rendered if configured). There is no Website row. The RC number appears in this panel only.
 - Slogan "ANCHOR | INNOVATE | EVOLVE" appears once, in the About page, as a closing line in tracked small caps, with "A Foundation for What's Next."
 
 ### 6.4 Contact (`/contact`)
-Left column: heading "Start a project", a short line "Tell us what you need. We reply by email.", the company email as a `mailto:` link, the website, and the registered address if configured. Right column: the multi-step form (section 7).
+Left column: heading "Start a project", the short line "Tell us what you need. Reach us on WhatsApp, by phone or by email, or send the form.", then three direct contact rows. Right column: the multi-step form (section 7). The registered address row is rendered only if configured. No website link.
 
-### 6.5 Footer
-`PlintMark` and wordmark, the slogan in tracked small caps, nav links, service links, email, "© {year} PLINT LIMITED. RC 10027650." and links to Privacy and Terms (routes).
+Each contact row is one link with an inline SVG icon, a label, the value and a clear action. Panel surface, 20 px radius, 1 px `line` border, hover gold border, minimum height 64 px, minimum 44 px touch target, visible focus ring:
+
+| Row | Label | Value | Action | Link | Accessible name |
+|---|---|---|---|---|---|
+| WhatsApp | WhatsApp | Chat on WhatsApp | chat arrow | `wa.me` (new tab, `noopener noreferrer`) | Chat with PLINT on WhatsApp |
+| Phone | Phone | `phoneDisplay` | Call us | `tel:` | Call PLINT |
+| Email | Email | info@plintlimited.com | Email us | `mailto:` | Email PLINT |
+
+Every value comes from `site.config.ts`. No number or address is typed in a template.
+
+### 6.5 Footer and global contact button
+Footer: `PlintMark` and wordmark, the slogan in tracked small caps, nav links, service links, the three contact methods (WhatsApp, phone, email) as links, "© {year} PLINT LIMITED." and links to Privacy and Terms (routes). No RC number, no website link or text.
+
+**Floating WhatsApp button** (app shell, every page):
+- Fixed bottom right, 20 px from the edges on mobile and 28 px on desktop, plus `env(safe-area-inset-bottom)` and `env(safe-area-inset-right)`. Above page content, below the mobile menu, command palette and dialogs. Hidden while the mobile menu or the palette is open.
+- 56 px square (52 px under 520 px), 16 px radius, `whatsapp` token background, white WhatsApp glyph as an inline SVG. `<a>` to the `wa.me` link, `target="_blank"`, `rel="noopener noreferrer"`, `aria-label` "Chat with PLINT on WhatsApp", 2 px gold focus ring with 3 px offset.
+- Pointer devices: hover or focus expands the label "Chat on WhatsApp" to its left (panel surface, 12 px radius, 180 ms). Decorative only, hidden from assistive technology. No label on touch devices.
+- Appears 1.5 s after load with a 250 ms fade and 12 px rise, once, `transform` and `opacity` only, no loop or pulse. Under `prefers-reduced-motion: reduce` it is visible immediately, and it is visible with JavaScript disabled.
+- It never covers content: the end of every page and the footer carry bottom padding of at least the button height plus its offset, so the last line and the form's submit button stay clear. It must not collide with call-to-action buttons at 360 px.
 
 ### 6.6 Legal pages
 `/privacy` and `/terms` as readable typographic pages (max 68ch), content in `privacy.ts` and `terms.ts`, written in plain English for a Nigerian company. Privacy must reference the Nigeria Data Protection Act 2023, state what the contact form collects and why, that submissions are processed by a form-delivery provider (Web3Forms) and forwarded to the company mailbox, retention, and data subject rights, with info@plintlimited.com as the contact. Header comment in each file: `DRAFT: requires review by PLINT LIMITED counsel before launch.`
@@ -163,33 +183,36 @@ Left column: heading "Start a project", a short line "Tell us what you need. We 
 ## 7. Contact form (no backend)
 
 - **Delivery:** the form posts JSON to `https://api.web3forms.com/submit` with a public `access_key` from `environment.ts` (the key is created for info@plintlimited.com in the Web3Forms dashboard; restrict it to the production domain there). Fields sent: `access_key`, `subject` ("New project enquiry from {name}"), `from_name`, `name`, `email`, `company`, `phone`, `service`, `budget`, `timeline`, `message`, `botcheck` (honeypot). No server code in this repo.
-- **Fallback:** if the request fails or times out (15 s), show the error state with a prefilled `mailto:info@plintlimited.com` link containing the entered subject and message.
+- **Fallback:** if the request fails or times out (15 s), show the error state with a prefilled `mailto:info@plintlimited.com` link containing the entered subject and message, plus a WhatsApp link to the same `wa.me` address as a second fallback.
+- **Phone field:** always optional, never required by any step.
 - **Steps (three, with a progress indicator and "Back"):**
   1. What do you need? Single-select chips: Custom software, Web or mobile app, Cloud and DevOps, AI and automation, Enterprise system, Something else.
   2. Scope: budget range (select: Not sure yet, plus ranges from `contact.config.ts`) and timeline (select: As soon as possible, 1 to 3 months, 3 to 6 months, Flexible).
   3. Details: Full name (required), Email address (required), Company (optional), Phone (optional), Message (required, 10 to 3000 chars). Button "Send enquiry".
 - Typed reactive forms, per-step validation, validate on blur then on input after the first error, errors linked with `aria-describedby` and announced politely, first invalid field focused. Honeypot hidden (`aria-hidden`, `tabindex=-1`, `autocomplete=off`), minimum fill time 3 s, client cooldown of 30 s after a success.
-- States: idle, sending ("Sending…", disabled, `aria-busy`), success (form replaced by a confirmation block that gets focus; copy: "Enquiry sent. We will reply to the email address you provided."), error ("Your enquiry was not sent. Check your connection and try again, or email info@plintlimited.com.").
+- States: idle, sending ("Sending…", disabled, `aria-busy`), success (form replaced by a confirmation block that gets focus; copy: "Enquiry sent. We will reply to the email address you provided." plus the quiet line "Need a faster reply? Message us on WhatsApp." as a link), error ("Your enquiry was not sent. Check your connection and try again, or email info@plintlimited.com, or message us on WhatsApp." with both links).
 - Never log form contents. Inputs: 12 px radius, 48 px min height, `panel` background, 1 px `line` border, gold focus ring.
 
 ## 8. SEO, security, hosting
 
 - Per-route `Title`/`Meta`: titles like "Cloud and DevOps | PLINT LIMITED"; descriptions under 160 chars; canonical; Open Graph and Twitter tags with `og-image.png`; `theme-color` `#07111B`.
-- JSON-LD: `Organization` (name, legalName, url, email, logo, identifier "RC 10027650") and `WebSite`.
+- JSON-LD: `Organization` (name, legalName, url, email, telephone in E.164, logo, identifier "RC 10027650") and `WebSite`.
+- The domain `www.plintlimited.com` never appears as visible text or a visible link. It is allowed only in canonical URLs, Open Graph and Twitter URLs, `sitemap.xml`, `robots.txt`, JSON-LD `url` values and the email address.
 - `robots.txt`, `sitemap.xml` generated from the route list, semantic HTML, one `h1` per page.
 - Hosting: Cloudflare Pages (static). `public/_headers`: CSP `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com; frame-ancestors 'none'`, plus `X-Content-Type-Options`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, HSTS, immutable caching for hashed assets.
 
 ## 9. Config and structure
 
-`src/app/core/site.config.ts`: name, legal name, RC number, email, website, slogan, `registeredAddress: string | null`. `environment.ts`: `web3formsKey`. `content/`: `copy.ts`, `services.ts`, `process.ts`, `principles.ts`, `values.ts`, `toolkit.ts`, `work.ts`, `privacy.ts`, `terms.ts`, `contact.config.ts`.
+`src/app/core/site.config.ts`: name, legal name, RC number, email, website, slogan, `registeredAddress: string | null`, and the contact fields `phoneDisplay`, `phoneE164`, `whatsappDigits`, `whatsappMessage`. The same file exposes the derived link getters `telHref` (`tel:` + `phoneE164`) and `whatsappHref` (`https://wa.me/` + `whatsappDigits` + `?text=` + the URL-encoded `whatsappMessage`). These values exist in this file only; components and templates read them from the config and never hardcode a number or message. `environment.ts`: `web3formsKey`. `content/`: `copy.ts`, `services.ts`, `process.ts`, `principles.ts`, `values.ts`, `toolkit.ts`, `work.ts`, `privacy.ts`, `terms.ts`, `contact.config.ts`.
 
 ```
 src/app/
-  core/       site.config.ts, seo.service.ts, motion.service.ts (GSAP/Lenis, SSR-safe), palette.service.ts
+  core/       site.config.ts, seo.service.ts, motion.service.ts (GSAP/Lenis, SSR-safe),
+              command-palette.service.ts, mobile-menu.service.ts
   content/    typed content files listed above
   layout/     site-header, site-footer, mobile-menu, command-palette
   shared/     plint-mark, layer-stack (slab renderer + selection), button, section-heading,
-              reveal.directive.ts, spotlight.directive.ts, legal-page, form-field
+              reveal.directive.ts, spotlight.directive.ts, legal-page, form-field, whatsapp-fab
   pages/      home/, services/, service-detail/, about/, contact/, privacy/, terms/, not-found/
   styles/     tokens and base in styles.css
 public/       brand/, robots.txt, sitemap.xml, site.webmanifest, _headers

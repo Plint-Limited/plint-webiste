@@ -47,11 +47,9 @@ export interface ContactCopy {
   readonly formLabel: string;
   readonly honeypotLabel: string;
   readonly labels: {
-    readonly email: string;
-    readonly website: string;
     readonly address: string;
   };
-  readonly externalHint: string;
+  readonly channelsLabel: string;
   readonly progressLabel: string;
   readonly stepCounter: string;
   readonly steps: readonly {
@@ -93,23 +91,27 @@ export interface ContactCopy {
   readonly success: {
     readonly heading: string;
     readonly body: string;
+    readonly whatsappLead: string;
+    readonly whatsappLabel: string;
+    readonly tail: string;
   };
   readonly error: {
     readonly lead: string;
+    readonly mid: string;
+    readonly whatsappLabel: string;
     readonly tail: string;
   };
 }
 
 export const contactCopy: ContactCopy = {
-  intro: 'Tell us what you need. We reply by email.',
+  intro:
+    'Tell us what you need. Reach us on WhatsApp, by phone or by email, or send the form.',
   formLabel: 'Project enquiry form',
   honeypotLabel: 'Leave this field empty',
   labels: {
-    email: 'Email',
-    website: 'Website',
     address: 'Registered address',
   },
-  externalHint: '(opens in a new tab)',
+  channelsLabel: 'Ways to reach us',
   progressLabel: 'Form progress',
   stepCounter: 'Step {current} of {total}',
   steps: [
@@ -152,9 +154,14 @@ export const contactCopy: ContactCopy = {
   success: {
     heading: 'Enquiry sent.',
     body: 'We will reply to the email address you provided.',
+    whatsappLead: 'Need a faster reply? ',
+    whatsappLabel: 'Message us on WhatsApp',
+    tail: '.',
   },
   error: {
     lead: 'Your enquiry was not sent. Check your connection and try again, or email ',
+    mid: ', or message us on ',
+    whatsappLabel: 'WhatsApp',
     tail: '.',
   },
 };

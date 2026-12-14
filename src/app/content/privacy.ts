@@ -36,7 +36,7 @@ const contact: LegalContact = {
 export const privacyPolicy: LegalDocument = {
   title: 'Privacy Policy',
   intro:
-    'This policy explains how PLINT LIMITED collects and uses personal information when you visit www.plintlimited.com or send us a project enquiry. We are the controller of that information.',
+    'This policy explains how PLINT LIMITED collects and uses personal information when you visit this website or send us a project enquiry. We are the controller of that information.',
   updatedLabel: 'Last updated',
   updated: '13 December 2026',
   updatedIso: '2026-12-13',
@@ -63,6 +63,7 @@ export const privacyPolicy: LegalDocument = {
       level: 3,
       paragraphs: [
         'When you use the contact form, we collect your full name, email address, optional company and phone number, the service and budget you select, your timeline, and your message. We need this information to understand your enquiry and reply to you.',
+        'An enquiry can also reach us by WhatsApp, by phone or by email. When you use those channels, you send us information directly, and the provider of that service processes it under its own terms and privacy policy. We still handle the information we receive under this policy.',
         'Please do not send sensitive personal information, passwords, financial account details, or confidential material through the form. If you send information about another person, you confirm that you have the right to share it.',
       ],
       items: [],
