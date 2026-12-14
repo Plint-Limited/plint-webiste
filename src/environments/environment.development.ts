@@ -13,6 +13,6 @@ export interface Environment {
 
 export const environment: Environment = {
   production: false,
-  web3formsKey: 'YOUR_WEB3FORMS_ACCESS_KEY',
+  web3formsKey: 'd478c17e-c14b-46cb-848a-0954dff9fefa',
   academy: { status: 'coming-soon' },
 };
