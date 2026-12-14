@@ -1,0 +1,56 @@
+:host {
+  display: block;
+  padding-bottom: var(--fab-space);
+}
+
+.audience__grid {
+  display: grid;
+  gap: 0;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.audience__item {
+  padding-block: 24px 28px;
+  border-top: 1px solid var(--color-line);
+}
+
+.audience__title {
+  font-size: var(--text-h3);
+  font-weight: var(--text-h3--font-weight);
+  line-height: var(--text-h3--line-height);
+  letter-spacing: var(--text-h3--letter-spacing);
+}
+
+.audience__body {
+  max-width: 46ch;
+  margin-top: 10px;
+  color: var(--color-muted);
+}
+
+.academy-closing {
+  padding-block: clamp(2rem, 4vw, 3rem) clamp(2.5rem, 5vw, 4rem);
+  border-top: 1px solid var(--color-line);
+}
+
+.academy-closing__line {
+  max-width: 60ch;
+  color: var(--color-muted);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.7;
+  text-transform: uppercase;
+}
+
+@media (min-width: 900px) {
+  .audience__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .audience__item + .audience__item {
+    padding-left: clamp(2rem, 4vw, 3.5rem);
+    border-left: 1px solid var(--color-line);
+  }
+}

@@ -1,0 +1,68 @@
+<section class="hero" aria-labelledby="academy-heading">
+  <div class="hero__grid" aria-hidden="true"></div>
+
+  <div class="hero__copy">
+    <app-academy-lockup class="hero__lockup" />
+
+    <h1 id="academy-heading" class="hero__heading">{{ copy.heading }}</h1>
+    <p class="hero__lede">{{ copy.lede }}</p>
+
+    @if (showBadge) {
+      <p class="hero__badge">
+        <span class="hero__badge-dot" aria-hidden="true"></span>
+        {{ copy.badge }}
+      </p>
+    }
+
+    <div class="hero__cta">
+      <app-button variant="primary" [nativeHref]="waitlistHref">{{
+        copy.primaryAction
+      }}</app-button>
+      <app-button variant="secondary" [nativeHref]="categoriesHref">
+        {{ copy.secondaryAction }}
+      </app-button>
+    </div>
+  </div>
+
+  <div class="hero__stage" (pointermove)="onPointerMove($event)" (pointerleave)="onPointerLeave()">
+    <div class="hero__glow" aria-hidden="true"></div>
+
+    <app-layer-stack
+      class="hero__stack"
+      [class.is-entering]="motion()"
+      [layers]="layers"
+      [label]="copy.stackLabel"
+      [(activeIndex)]="activeIndex"
+      [compact]="compact()"
+      [pointerOffset]="pointerOffset()"
+      (interactionStart)="onInteractionStart()"
+      (interactionEnd)="onInteractionEnd()"
+    />
+
+    <div class="hero__chips" role="group" [attr.aria-label]="copy.chipsLabel">
+      @for (layer of layers; track layer.id; let i = $index) {
+        <button
+          class="hero__chip"
+          type="button"
+          [attr.aria-pressed]="activeIndex() === i"
+          (click)="selectLayer(i)"
+        >
+          {{ layer.name }}
+        </button>
+      }
+    </div>
+
+    <div class="hero__caption" aria-live="polite">
+      @for (layer of layers; track layer.id; let i = $index) {
+        <div
+          class="hero__caption-entry"
+          [class.hero__caption-entry--active]="activeIndex() === i"
+          [attr.aria-hidden]="activeIndex() === i ? null : 'true'"
+        >
+          <h2 class="hero__caption-title">{{ layer.name }}</h2>
+          <p class="hero__caption-body">{{ layer.description }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,23 @@
+<section id="categories" class="categories section-space" aria-labelledby="categories-heading">
+  <div class="container-site">
+    <div class="categories__head" plintReveal>
+      <h2 id="categories-heading" class="categories__heading" plintRevealItem>
+        {{ copy.heading }}
+      </h2>
+      <p class="categories__intro" plintRevealItem>{{ copy.intro }}</p>
+      <p class="categories__note" plintRevealItem>{{ copy.note }}</p>
+    </div>
+
+    <ul class="categories__grid" [attr.aria-label]="copy.listLabel" plintReveal>
+      @for (category of categories; track category.id) {
+        <li class="category" plintRevealItem>
+          <span class="category__icon">
+            <app-academy-category-icon [iconKey]="category.iconKey" />
+          </span>
+          <h3 class="category__name">{{ category.name }}</h3>
+          <p class="category__summary">{{ category.summary }}</p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

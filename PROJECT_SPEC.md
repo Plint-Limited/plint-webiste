@@ -104,9 +104,9 @@ Not allowed: custom cursors, magnetic buttons, parallax backgrounds, tilt effect
 
 ## 6. Pages and content
 
-Routes (all prerendered): `/`, `/services`, `/services/:slug`, `/about`, `/contact`, `/privacy`, `/terms`, and a 404. Each route sets its own title, description, canonical and Open Graph tags.
+Routes (all prerendered): `/`, `/services`, `/services/:slug`, `/academy`, `/about`, `/contact`, `/privacy`, `/terms`, and a 404. Each route sets its own title, description, canonical and Open Graph tags.
 
-**Header:** `PlintMark` left; links Services, How we work (anchors to `/#process`), About, Contact; right: "Start a project" (primary, 40 px). Sticky, transparent then solid with blur after 8 px of scroll. Active-route underline in gold. **Command palette** on Ctrl/Cmd+K and a visible "Search" button on desktop: jump to any page or service, accessible `dialog` with listbox semantics.
+**Header:** `PlintMark` left; links Services, Academy, How we work (anchors to `/#process`), About, Contact; right: "Start a project" (primary, 40 px). Sticky, transparent then solid with blur after 8 px of scroll. Active-route underline in gold. **Command palette** on Ctrl/Cmd+K and a visible "Search" button on desktop: jump to any page or service, accessible `dialog` with listbox semantics.
 
 ### 6.1 Home (`/`)
 1. **Hero** (reference prototype). H1: "We build the foundations software runs on." Lede: "PLINT designs and engineers web, mobile and cloud software for organisations that need it to work on day one and keep working as they grow." CTAs: "Start a project" (to `/contact`) and "How we work" (to `#process`).
@@ -115,8 +115,9 @@ Routes (all prerendered): `/`, `/services`, `/services/:slug`, `/about`, `/conta
 4. **Services bento:** heading "What we build". Five cards linking to service pages (see 6.2), sizes varied (one wide, one tall). Each card has the service name, one sentence and a small CSS-drawn visual (abstract UI mock: dashboard bars, phone outline, pipeline nodes, chat bubble, table rows), built with divs/SVG, no images.
 5. **Process** (`#process`): heading "How we work". Five sequential steps with numbers: Discover, Design, Build, Launch, Support (copy below), scrubbed timeline line.
 6. **Why PLINT:** four principles in a two-column layout (see below).
-7. **Selected work:** rendered only if `work.ts` has at least one entry; otherwise the section does not exist. No fake projects.
-8. **Closing call to action band** (centred): "Have a product in mind?" / "Tell us what you are building and we will reply by email." / primary "Start a project".
+7. **Academy teaser:** compact panel between Why PLINT and the closing call to action. Heading "PLINT Academy: Learn. Build. Innovate.", one sentence "A digital learning and technology initiative by PLINT LIMITED, launching soon.", secondary button "Explore the Academy" to `/academy`. `panel` surface, 20 px radius, soft gold glow, `[plintReveal]`.
+8. **Selected work:** rendered only if `work.ts` has at least one entry; otherwise the section does not exist. No fake projects.
+9. **Closing call to action band** (centred): "Have a product in mind?" / "Tell us what you are building and we will reply by email." / primary "Start a project".
 
 **Process copy:**
 - Discover: We learn your goals, users and constraints, then write down what success looks like.
@@ -168,7 +169,7 @@ Each contact row is one link with an inline SVG icon, a label, the value and a c
 Every value comes from `site.config.ts`. No number or address is typed in a template.
 
 ### 6.5 Footer and global contact button
-Footer: `PlintMark` and wordmark, the slogan in tracked small caps, nav links, service links, the three contact methods (WhatsApp, phone, email) as links, "© {year} PLINT LIMITED." and links to Privacy and Terms (routes). No RC number, no website link or text.
+Footer: `PlintMark` and wordmark, the slogan in tracked small caps, nav links (Home, Academy, About, Contact), service links, the three contact methods (WhatsApp, phone, email) as links, "© {year} PLINT LIMITED." and links to Privacy and Terms (routes). No RC number, no website link or text.
 
 **Floating WhatsApp button** (app shell, every page):
 - Fixed bottom right, 20 px from the edges on mobile and 28 px on desktop, plus `env(safe-area-inset-bottom)` and `env(safe-area-inset-right)`. Above page content, below the mobile menu, command palette and dialogs. Hidden while the mobile menu or the palette is open.
@@ -176,9 +177,40 @@ Footer: `PlintMark` and wordmark, the slogan in tracked small caps, nav links, s
 - Pointer devices: hover or focus expands the label "Chat on WhatsApp" to its left (panel surface, 12 px radius, 180 ms). Decorative only, hidden from assistive technology. No label on touch devices.
 - Appears 1.5 s after load with a 250 ms fade and 12 px rise, once, `transform` and `opacity` only, no loop or pulse. Under `prefers-reduced-motion: reduce` it is visible immediately, and it is visible with JavaScript disabled.
 - It never covers content: the end of every page and the footer carry bottom padding of at least the button height plus its offset, so the last line and the form's submit button stay clear. It must not collide with call-to-action buttons at 360 px.
+- It steps aside (same hide transition, no re-animation on return) while a region marked `[data-fab-avoid]` is on screen. The Academy waitlist carries that marker, so the button never covers the waitlist form. With no marked region on the page, behaviour is unchanged.
 
 ### 6.6 Legal pages
-`/privacy` and `/terms` as readable typographic pages (max 68ch), content in `privacy.ts` and `terms.ts`, written in plain English for a Nigerian company. Privacy must reference the Nigeria Data Protection Act 2023, state what the contact form collects and why, that submissions are processed by a form-delivery provider (Web3Forms) and forwarded to the company mailbox, retention, and data subject rights, with info@plintlimited.com as the contact. Header comment in each file: `DRAFT: requires review by PLINT LIMITED counsel before launch.`
+`/privacy` and `/terms` as readable typographic pages (max 68ch), content in `privacy.ts` and `terms.ts`, written in plain English for a Nigerian company. Privacy must reference the Nigeria Data Protection Act 2023, state what the contact form collects and why, that submissions are processed by a form-delivery provider (Web3Forms) and forwarded to the company mailbox, retention, and data subject rights, with info@plintlimited.com as the contact. It must also name the Academy waitlist fields and their purpose. Header comment in each file: `DRAFT: requires review by PLINT LIMITED counsel before launch.`
+
+### 6.7 PLINT Academy (`/academy`)
+
+A polished "coming soon" landing page for PLINT ACADEMY, with its navigation entries. The LMS is not built. The structure must let it be built later without a rebuild.
+
+**Brand.** Name `PLINT ACADEMY`, tagline "Learn. Build. Innovate.", descriptor "A digital learning and technology development initiative by PLINT LIMITED." Existing tokens, type, radius scale, gold accent and `PlintMark` only. No new colours. The hero carries a lockup row above the heading: `PlintMark` plus "PLINT ACADEMY" in Manrope 800 with 0.12em tracking.
+
+**Navigation and integration.**
+- "Academy" sits after Services in the header, the mobile menu, the footer company links and the command palette ("PLINT Academy"). Active-route underline works for `/academy`.
+- `/academy` is prerendered and appears in the sitemap. Title "PLINT Academy | Learn. Build. Innovate."; meta description under 160 characters about a digital learning initiative by PLINT LIMITED, launching soon. The title uses the optional `fullTitle` field of `PageMetadata`, so the legal-name suffix is not appended twice.
+- Home shows the Academy teaser (§6.1 item 7).
+
+**Architecture.**
+- Lazy feature boundary at `src/app/academy/`, loaded with `loadChildren` at path `academy`. It holds `academy.routes.ts`, `academy.config.ts`, `pages/academy-landing`, `content/`, `models/`, `data/` and `components/`. Academy code imports only from `shared/` and `core/`, never from other pages.
+- `ACADEMY_BASE_PATH = '/academy'` in `academy/academy.config.ts` is the only source of Academy links, plus the `academyHref()` helper for in-page anchors.
+- `environment.ts` and `environment.development.ts` carry `academy: { status }`, typed `'coming-soon' | 'catalogue' | 'lms'`. Only `'coming-soon'` is implemented; the other values are typed placeholders with comments.
+- Models: only `CourseCategory { id, slug, name, summary, iconKey }` and `CourseSummary { id, slug, title, categoryId, level, summary }`.
+- Data: abstract `CourseCatalogue` with `getCategories()` and `getCourses()`; `StaticCourseCatalogue` reads `academy/content/categories.ts` (`courses` is empty). Provided in the Academy route providers. Components inject `CourseCatalogue` and never import the content file directly.
+- No routes, pages, guards or services for login, registration, dashboard, courses, enrolment, assessments or certificates. No dead links or placeholder pages.
+- `docs/academy-architecture.md` records the boundary, the catalogue swap, the planned domain, the five roadmap phases, the backend recommendation, the deployment options, SEO and routing notes, and open decisions.
+
+**Page.**
+1. **Hero:** lockup row, H1 "Learn. Build. Innovate.", lede "PLINT Academy is a digital learning and technology development initiative by PLINT LIMITED, created to help people learn digital skills, technology subjects and professional skills." Status badge "Launching soon" (12 px radius, gold dot, no pulsing). Primary "Join the waitlist" to `#waitlist`, secondary "Explore the categories" to `#categories`. Right side reuses `LayerStack` with `academy/content/path.ts`: Foundations, Skills, Projects, Certification. Same entrance, highlight cycle, parallax and mobile chips as the home hero.
+2. **Built to grow with you:** roadmap in three columns (stacked on mobile) with hairline separators and small status labels, no dates. Launching first: course categories and catalogue; free learning resources. Coming next: student accounts and dashboard; course enrolment and progress tracking; online assessments and certificates. Later: instructor and course management; paid courses; live classes and virtual training.
+3. **Categories (`#categories`):** heading "What you will be able to learn", one quiet "Coming soon" note under the heading, then ten cards (panel surface, 20 px radius, 1 px `line` border, gold Lucide inline SVG at 1.5 px stroke and 24 px, name, one-line summary). Not links. Grid: one column at 360, two at tablet, and 4 + 3 + 3 columns on desktop so no row ends alone.
+4. **Who it is for:** Students and beginners; Professionals upgrading their skills; Organisations training their teams. Plain text blocks with hairline separators, no cards, one or two sentences each.
+5. **Waitlist (`#waitlist`):** panel with the soft gold glow, heading "Be the first to know", body "PLINT Academy is being built. Join the waitlist and we will email you when courses open." Fields: full name and email (required), interest chips for the ten categories (multi-select, optional), "I am joining as" (Learner, Instructor, Organisation), WhatsApp or phone (optional). Button "Join the waitlist" and the line "We only use your details to tell you about PLINT Academy." Delivered by the existing Web3Forms service with subject "Academy waitlist signup" and the field `form: 'academy-waitlist'`, the same honeypot, 3 s minimum fill time, 15 s timeout, 30 s cooldown, validation and accessibility rules as the contact form, and the same mailto and WhatsApp fallback. Success: "You are on the list. We will email you when PLINT Academy opens." Error: "Your details were not sent. Check your connection and try again, or email info@plintlimited.com."
+6. **Closing line:** "PLINT Academy is a digital learning and technology development initiative by PLINT LIMITED."
+
+**Quality.** All copy lives in typed files under `academy/content`. Reveals use the shared directive; motion follows §4 and stops entirely under reduced motion; the page is readable with JavaScript off. The floating WhatsApp button keeps working and must never cover Academy content or the waitlist submit button. Mobile-first, checked at 360, 390, 768, 1024, 1440 and 1920 with screenshots, no horizontal scroll, 44 px touch targets.
 
 ## 7. Contact form (no backend)
 
@@ -195,7 +227,7 @@ Footer: `PlintMark` and wordmark, the slogan in tracked small caps, nav links, s
 
 ## 8. SEO, security, hosting
 
-- Per-route `Title`/`Meta`: titles like "Cloud and DevOps | PLINT LIMITED"; descriptions under 160 chars; canonical; Open Graph and Twitter tags with `og-image.png`; `theme-color` `#07111B`.
+- Per-route `Title`/`Meta`: titles like "Cloud and DevOps | PLINT LIMITED"; descriptions under 160 chars; canonical; Open Graph and Twitter tags with `og-image.png`; `theme-color` `#07111B`. A route can set `fullTitle` when it needs the complete title without the legal-name suffix.
 - JSON-LD: `Organization` (name, legalName, url, email, telephone in E.164, logo, identifier "RC 10027650") and `WebSite`.
 - The domain `www.plintlimited.com` never appears as visible text or a visible link. It is allowed only in canonical URLs, Open Graph and Twitter URLs, `sitemap.xml`, `robots.txt`, JSON-LD `url` values and the email address.
 - `robots.txt`, `sitemap.xml` generated from the route list, semantic HTML, one `h1` per page.
@@ -203,7 +235,7 @@ Footer: `PlintMark` and wordmark, the slogan in tracked small caps, nav links, s
 
 ## 9. Config and structure
 
-`src/app/core/site.config.ts`: name, legal name, RC number, email, website, slogan, `registeredAddress: string | null`, and the contact fields `phoneDisplay`, `phoneE164`, `whatsappDigits`, `whatsappMessage`. The same file exposes the derived link getters `telHref` (`tel:` + `phoneE164`) and `whatsappHref` (`https://wa.me/` + `whatsappDigits` + `?text=` + the URL-encoded `whatsappMessage`). These values exist in this file only; components and templates read them from the config and never hardcode a number or message. `environment.ts`: `web3formsKey`. `content/`: `copy.ts`, `services.ts`, `process.ts`, `principles.ts`, `values.ts`, `toolkit.ts`, `work.ts`, `privacy.ts`, `terms.ts`, `contact.config.ts`.
+`src/app/core/site.config.ts`: name, legal name, RC number, email, website, slogan, `registeredAddress: string | null`, and the contact fields `phoneDisplay`, `phoneE164`, `whatsappDigits`, `whatsappMessage`. The same file exposes the derived link getters `telHref` (`tel:` + `phoneE164`) and `whatsappHref` (`https://wa.me/` + `whatsappDigits` + `?text=` + the URL-encoded `whatsappMessage`). These values exist in this file only; components and templates read them from the config and never hardcode a number or message. `environment.ts`: `web3formsKey` and `academy: { status }`. `content/`: `copy.ts`, `services.ts`, `process.ts`, `principles.ts`, `values.ts`, `toolkit.ts`, `work.ts`, `privacy.ts`, `terms.ts`, `contact.config.ts`. Academy content lives under `src/app/academy/content/` and follows the same rules.
 
 ```
 src/app/
@@ -213,11 +245,16 @@ src/app/
   layout/     site-header, site-footer, mobile-menu, command-palette
   shared/     plint-mark, layer-stack (slab renderer + selection), button, section-heading,
               reveal.directive.ts, spotlight.directive.ts, legal-page, form-field, whatsapp-fab
+  academy/    lazy feature: academy.routes.ts, academy.config.ts, pages/academy-landing/,
+              components/, content/, models/, data/
   pages/      home/, services/, service-detail/, about/, contact/, privacy/, terms/, not-found/
   styles/     tokens and base in styles.css
+docs/         academy-architecture.md
 public/       brand/, robots.txt, sitemap.xml, site.webmanifest, _headers
-reference/    plint-hero-prototype.html
+reference/    the approved hero prototype
 ```
+
+Academy may import `shared/` and `core/` only. Other pages may link to `ACADEMY_BASE_PATH`, never to Academy internals.
 
 ## 10. Definition of done (every phase)
 

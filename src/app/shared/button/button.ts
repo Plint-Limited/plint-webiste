@@ -17,6 +17,8 @@ export class Button {
   readonly size = input<ButtonSize>('default');
   readonly href = input<string | null>(null);
   readonly fragment = input<string | null>(null);
+  /** Plain anchor link, for in-page fragments that skip router navigation. */
+  readonly nativeHref = input<string | null>(null);
   readonly type = input<'button' | 'submit'>('button');
   readonly disabled = input(false);
 

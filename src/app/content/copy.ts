@@ -1,3 +1,5 @@
+import { ACADEMY_BASE_PATH } from '../academy/academy.config';
+
 export interface HomeCopy {
   readonly heading: string;
   readonly lede: string;
@@ -46,8 +48,11 @@ export const primaryAction: NavItem = { label: 'Start a project', path: '/contac
 
 export const howWeWorkAction: NavItem = { label: 'How we work', path: '/', fragment: 'process' };
 
+export const academyNav: NavItem = { label: 'Academy', path: ACADEMY_BASE_PATH };
+
 export const primaryNav: readonly NavItem[] = [
   { label: 'Services', path: '/services' },
+  academyNav,
   howWeWorkAction,
   { label: 'About', path: '/about' },
   { label: 'Contact', path: '/contact' },
@@ -55,9 +60,22 @@ export const primaryNav: readonly NavItem[] = [
 
 export const footerNav: readonly NavItem[] = [
   { label: 'Home', path: '/' },
+  academyNav,
   { label: 'About', path: '/about' },
   { label: 'Contact', path: '/contact' },
 ];
+
+export interface AcademyTeaserCopy {
+  readonly heading: string;
+  readonly body: string;
+  readonly actionLabel: string;
+}
+
+export const academyTeaser = {
+  heading: 'PLINT Academy: Learn. Build. Innovate.',
+  body: 'A digital learning and technology initiative by PLINT LIMITED, launching soon.',
+  actionLabel: 'Explore the Academy',
+} satisfies AcademyTeaserCopy;
 
 export const skipLinkLabel = 'Skip to main content';
 

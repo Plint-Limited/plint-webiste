@@ -1,3 +1,4 @@
+import { ACADEMY_BASE_PATH } from '../academy/academy.config';
 import { siteConfig } from '../core/site.config';
 import { contactActions, pageMeta } from './copy';
 import { services } from './services';
@@ -43,6 +44,14 @@ const pages: readonly CommandPaletteItem[] = [
     path: pageMeta.services.path,
     href: null,
     keywords: 'services what we build software',
+  },
+  {
+    id: 'page-academy',
+    label: 'PLINT Academy',
+    detail: commandPaletteCopy.pageDetail,
+    path: ACADEMY_BASE_PATH,
+    href: null,
+    keywords: 'academy learn course courses training skills students instructors',
   },
   {
     id: 'page-about',

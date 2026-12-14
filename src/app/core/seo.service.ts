@@ -11,6 +11,8 @@ export interface PageMetadata {
   readonly description: string;
   readonly path: string;
   readonly noindex?: boolean;
+  /** Full document title when the route should not get the legal-name suffix. */
+  readonly fullTitle?: string;
 }
 
 const STRUCTURED_DATA_ID = 'plint-structured-data';
@@ -77,7 +79,7 @@ export class SeoService {
   }
 
   private applyPage(page: PageMetadata): void {
-    const title = `${page.title} | ${siteConfig.legalName}`;
+    const title = page.fullTitle ?? `${page.title} | ${siteConfig.legalName}`;
     const url = `${siteConfig.website}${page.path}`;
 
     this.current.set(page);

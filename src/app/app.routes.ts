@@ -36,6 +36,10 @@ export const routes: Routes = [
       import('./pages/service-detail/service-detail').then((page) => page.ServiceDetail),
   },
   {
+    path: 'academy',
+    loadChildren: () => import('./academy/academy.routes').then((feature) => feature.academyRoutes),
+  },
+  {
     path: 'about',
     data: { seo: pageMeta.about },
     loadComponent: () => import('./pages/about/about').then((page) => page.About),

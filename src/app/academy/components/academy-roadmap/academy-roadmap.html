@@ -1,0 +1,22 @@
+<section class="roadmap section-space" aria-labelledby="roadmap-heading">
+  <div class="container-site">
+    <app-section-heading
+      headingId="roadmap-heading"
+      [heading]="copy.heading"
+      [intro]="copy.intro"
+    />
+
+    <div class="roadmap__grid" plintReveal>
+      @for (group of copy.groups; track group.id) {
+        <div class="roadmap__group" [attr.data-group]="group.id" plintRevealItem>
+          <p class="roadmap__status">{{ group.label }}</p>
+          <ul class="roadmap__items">
+            @for (item of group.items; track item) {
+              <li class="roadmap__item">{{ item }}</li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  </div>
+</section>

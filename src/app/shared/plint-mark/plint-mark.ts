@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { slabFaces, type SlabFaces } from '../slab-geometry';
 
@@ -22,11 +23,16 @@ const markTiers: readonly MarkTier[] = TIER_HALF_SIZES.map((halfSize, index) => 
 
 @Component({
   selector: 'app-plint-mark',
-  imports: [RouterLink],
+  imports: [NgTemplateOutlet, RouterLink],
   templateUrl: './plint-mark.html',
   styleUrl: './plint-mark.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PlintMark {
+  /** Set false where the mark is part of a lockup and should not be a link. */
+  readonly linked = input(true);
+  /** Set false to show only the emblem, without the PLINT wordmark. */
+  readonly showWordmark = input(true);
+
   protected readonly tiers = markTiers;
 }

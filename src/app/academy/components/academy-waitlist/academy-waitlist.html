@@ -1,0 +1,167 @@
+<section
+  id="waitlist"
+  class="waitlist section-space"
+  aria-labelledby="waitlist-heading"
+  data-fab-avoid
+>
+  <div class="container-site">
+    <div class="waitlist__panel" plintReveal>
+      <div class="waitlist__glow" aria-hidden="true"></div>
+
+      <div class="waitlist__inner">
+        <div class="waitlist__intro">
+          <h2 id="waitlist-heading" class="waitlist__heading" plintRevealItem>
+            {{ copy.heading }}
+          </h2>
+          <p class="waitlist__body" plintRevealItem>{{ copy.body }}</p>
+        </div>
+
+        @if (status() === 'success') {
+          <div
+            #successPanel
+            class="waitlist__success"
+            tabindex="-1"
+            aria-labelledby="waitlist-success-heading"
+          >
+            <span class="waitlist__success-mark" aria-hidden="true">✓</span>
+            <h3 id="waitlist-success-heading" class="waitlist__success-heading">
+              {{ copy.successLead }}
+            </h3>
+            <p class="waitlist__success-body">{{ copy.successBody }}</p>
+          </div>
+        } @else {
+          <form
+            class="waitlist__form"
+            [formGroup]="form"
+            (ngSubmit)="submit()"
+            [attr.aria-busy]="isSending()"
+            [attr.aria-label]="copy.formLabel"
+            novalidate
+          >
+            <div class="waitlist__fields">
+              <app-form-field
+                fieldId="waitlist-name"
+                [label]="copy.fields.name"
+                [error]="nameError()"
+                [required]="true"
+              >
+                <input
+                  id="waitlist-name"
+                  class="form-control"
+                  type="text"
+                  autocomplete="name"
+                  formControlName="name"
+                  required
+                  [attr.aria-invalid]="nameError() ? 'true' : 'false'"
+                  aria-describedby="waitlist-name-message"
+                />
+              </app-form-field>
+
+              <app-form-field
+                fieldId="waitlist-email"
+                [label]="copy.fields.email"
+                [error]="emailError()"
+                [required]="true"
+              >
+                <input
+                  id="waitlist-email"
+                  class="form-control"
+                  type="email"
+                  autocomplete="email"
+                  formControlName="email"
+                  required
+                  [attr.aria-invalid]="emailError() ? 'true' : 'false'"
+                  aria-describedby="waitlist-email-message"
+                />
+              </app-form-field>
+            </div>
+
+            <fieldset class="waitlist__group">
+              <legend class="waitlist__legend">{{ copy.fields.interests }}</legend>
+              <p class="waitlist__hint">{{ copy.interestsHint }}</p>
+              <div class="waitlist__chips">
+                @for (category of categories; track category.id; let index = $index) {
+                  <label class="chip" [class.chip--selected]="isSelected(category.id)">
+                    <input
+                      class="chip__input"
+                      type="checkbox"
+                      [id]="'waitlist-interest-' + index"
+                      [checked]="isSelected(category.id)"
+                      (change)="toggleInterest(category.id)"
+                    />
+                    <span>{{ category.name }}</span>
+                  </label>
+                }
+              </div>
+            </fieldset>
+
+            <fieldset class="waitlist__group">
+              <legend class="waitlist__legend">{{ copy.fields.role }}</legend>
+              <div class="waitlist__chips waitlist__chips--roles">
+                @for (role of copy.roles; track role; let index = $index) {
+                  <label class="chip" [class.chip--selected]="form.controls.role.value === role">
+                    <input
+                      class="chip__input"
+                      type="radio"
+                      [id]="'waitlist-role-' + index"
+                      [value]="role"
+                      formControlName="role"
+                    />
+                    <span>{{ role }}</span>
+                  </label>
+                }
+              </div>
+            </fieldset>
+
+            <app-form-field fieldId="waitlist-phone" [label]="copy.fields.phone">
+              <input
+                id="waitlist-phone"
+                class="form-control"
+                type="tel"
+                autocomplete="tel"
+                formControlName="phone"
+                aria-describedby="waitlist-phone-message"
+              />
+            </app-form-field>
+
+            <div class="honeypot" aria-hidden="true">
+              <label for="waitlist-botcheck">{{ copy.honeypotLabel }}</label>
+              <input
+                id="waitlist-botcheck"
+                type="text"
+                formControlName="botcheck"
+                tabindex="-1"
+                autocomplete="off"
+              />
+            </div>
+
+            @if (status() === 'error') {
+              <p class="waitlist__error">
+                {{ copy.errorLead
+                }}<a class="interactive-link" [href]="'mailto:' + siteConfig.email">{{
+                  siteConfig.email
+                }}</a
+                >{{ copy.errorMid
+                }}<a
+                  class="interactive-link"
+                  [href]="siteConfig.whatsappHref"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >{{ copy.whatsappLabel }}</a
+                >{{ copy.errorTail }}
+              </p>
+            }
+            <p class="sr-only" aria-live="polite">{{ liveMessage() }}</p>
+
+            <div class="waitlist__actions">
+              <app-button type="submit" [disabled]="isSending()">
+                {{ isSending() ? copy.sending : copy.submit }}
+              </app-button>
+              <p class="waitlist__privacy">{{ copy.privacyNote }}</p>
+            </div>
+          </form>
+        }
+      </div>
+    </div>
+  </div>
+</section>

@@ -36,7 +36,7 @@ const contact: LegalContact = {
 export const privacyPolicy: LegalDocument = {
   title: 'Privacy Policy',
   intro:
-    'This policy explains how PLINT LIMITED collects and uses personal information when you visit this website or send us a project enquiry. We are the controller of that information.',
+    'This policy explains how PLINT LIMITED collects and uses personal information when you visit this website, send us a project enquiry or join the PLINT Academy waitlist. We are the controller of that information.',
   updatedLabel: 'Last updated',
   updated: '13 December 2026',
   updatedIso: '2026-12-13',
@@ -69,6 +69,16 @@ export const privacyPolicy: LegalDocument = {
       items: [],
     },
     {
+      heading: 'PLINT Academy waitlist',
+      level: 3,
+      paragraphs: [
+        'When you join the PLINT Academy waitlist, we collect your full name, email address, the course categories you select, the role you choose (learner, instructor or organisation) and an optional WhatsApp or phone number. Your name and email address are required; the other fields are optional.',
+        'We use this information only to tell you about PLINT Academy and its courses. We do not use it for advertising, and we do not add you to any other mailing list. The waitlist is delivered through Web3Forms in the same way as the contact form, and the same retention and rights rules apply.',
+        'You can ask us to remove you from the waitlist at any time by emailing info@plintlimited.com. We will stop sending waitlist updates after that.',
+      ],
+      items: [],
+    },
+    {
       heading: 'Technical information',
       level: 3,
       paragraphs: [
@@ -87,10 +97,10 @@ export const privacyPolicy: LegalDocument = {
       items: [],
     },
     {
-      heading: 'How the contact form is delivered',
+      heading: 'How the forms are delivered',
       level: 2,
       paragraphs: [
-        'The contact form is delivered through Web3Forms, a third-party form-delivery service. When you submit the form, your information is sent to Web3Forms and forwarded to the PLINT LIMITED mailbox at info@plintlimited.com.',
+        'The contact form and the Academy waitlist are delivered through Web3Forms, a third-party form-delivery service. When you submit either form, your information is sent to Web3Forms and forwarded to the PLINT LIMITED mailbox at info@plintlimited.com.',
         'Web3Forms processes the submission on our behalf so that the message can reach us. It may process information outside Nigeria. Where information is transferred across borders, we rely on the safeguards and transfer rules set by the NDPA and take reasonable steps to protect it.',
         'We do not sell your personal information. We share it only with service providers that help us run the site and respond to enquiries, with professional advisers where needed, or with a public authority when the law requires it.',
       ],

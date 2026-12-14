@@ -1,4 +1,4 @@
-<a class="brand" routerLink="/" aria-label="PLINT LIMITED home">
+<ng-template #content>
   <svg class="mark" viewBox="0 0 64 54" aria-hidden="true" focusable="false">
     @for (tier of tiers; track $index) {
       <g class="tier" [class.tier--gold]="tier.gold">
@@ -8,8 +8,20 @@
       </g>
     }
   </svg>
-  <span class="wordmark">
-    PLINT
-    <small>LIMITED</small>
+  @if (showWordmark()) {
+    <span class="wordmark">
+      PLINT
+      <small>LIMITED</small>
+    </span>
+  }
+</ng-template>
+
+@if (linked()) {
+  <a class="brand" routerLink="/" aria-label="PLINT LIMITED home">
+    <ng-container [ngTemplateOutlet]="content" />
+  </a>
+} @else {
+  <span class="brand" aria-hidden="true">
+    <ng-container [ngTemplateOutlet]="content" />
   </span>
-</a>
+}

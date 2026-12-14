@@ -1,11 +1,16 @@
 export type LayerId = 'infrastructure' | 'data' | 'services' | 'interface';
 
-export interface Layer {
-  readonly id: LayerId;
+/** A slab drawn by the shared stack. Academy reuses it with its learning path. */
+export interface StackLayer {
+  readonly id: string;
   readonly name: string;
   readonly description: string;
   /** Half-size of the square slab, in stack units. Base layer is the largest. */
   readonly halfSize: number;
+}
+
+export interface Layer extends StackLayer {
+  readonly id: LayerId;
 }
 
 /**

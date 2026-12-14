@@ -14,6 +14,15 @@ export interface ContactEnquiry {
   readonly botcheck: string;
 }
 
+export interface AcademyWaitlistSignup {
+  readonly name: string;
+  readonly email: string;
+  readonly interests: string;
+  readonly role: string;
+  readonly phone: string;
+  readonly botcheck: string;
+}
+
 export type ContactSubmitResult =
   | { readonly success: true }
   | {
@@ -22,13 +31,62 @@ export type ContactSubmitResult =
     };
 
 const ENDPOINT = 'https://api.web3forms.com/submit';
+const ACADEMY_WAITLIST_SUBJECT = 'Academy waitlist signup';
+const ACADEMY_WAITLIST_FORM = 'academy-waitlist';
 
+/**
+ * Delivers both site forms to Web3Forms. The contact form and the Academy
+ * waitlist share the honeypot, minimum fill time, timeout and cooldown rules.
+ */
 @Injectable({ providedIn: 'root' })
 export class ContactService {
   private cooldownUntil = 0;
 
   async submit(enquiry: ContactEnquiry, elapsedMs: number): Promise<ContactSubmitResult> {
-    if (enquiry.botcheck.length > 0 || elapsedMs < contactConfig.limits.minFillMs) {
+    return this.send(
+      {
+        subject: `${contactConfig.subjectPrefix} ${enquiry.name}`,
+        from_name: enquiry.name,
+        name: enquiry.name,
+        email: enquiry.email,
+        company: enquiry.company,
+        phone: enquiry.phone,
+        service: enquiry.service,
+        budget: enquiry.budget,
+        timeline: enquiry.timeline,
+        message: enquiry.message,
+      },
+      enquiry.botcheck,
+      elapsedMs,
+    );
+  }
+
+  async submitWaitlist(
+    signup: AcademyWaitlistSignup,
+    elapsedMs: number,
+  ): Promise<ContactSubmitResult> {
+    return this.send(
+      {
+        subject: ACADEMY_WAITLIST_SUBJECT,
+        from_name: signup.name,
+        name: signup.name,
+        email: signup.email,
+        interests: signup.interests,
+        role: signup.role,
+        phone: signup.phone,
+        form: ACADEMY_WAITLIST_FORM,
+      },
+      signup.botcheck,
+      elapsedMs,
+    );
+  }
+
+  private async send(
+    fields: Readonly<Record<string, string>>,
+    botcheck: string,
+    elapsedMs: number,
+  ): Promise<ContactSubmitResult> {
+    if (botcheck.length > 0 || elapsedMs < contactConfig.limits.minFillMs) {
       this.startCooldown();
       return { success: true };
     }
@@ -49,17 +107,8 @@ export class ContactService {
         },
         body: JSON.stringify({
           access_key: environment.web3formsKey,
-          subject: `${contactConfig.subjectPrefix} ${enquiry.name}`,
-          from_name: enquiry.name,
-          name: enquiry.name,
-          email: enquiry.email,
-          company: enquiry.company,
-          phone: enquiry.phone,
-          service: enquiry.service,
-          budget: enquiry.budget,
-          timeline: enquiry.timeline,
-          message: enquiry.message,
-          botcheck: enquiry.botcheck,
+          ...fields,
+          botcheck,
         }),
         signal: controller.signal,
       });

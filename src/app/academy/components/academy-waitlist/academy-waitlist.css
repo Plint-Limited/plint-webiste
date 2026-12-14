@@ -1,0 +1,218 @@
+:host {
+  display: block;
+}
+
+.waitlist__panel {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+  background-color: var(--color-panel);
+}
+
+.waitlist__glow {
+  position: absolute;
+  top: -30%;
+  right: 5%;
+  bottom: 30%;
+  left: 35%;
+  background: radial-gradient(closest-side, var(--color-gold-glow), transparent);
+  pointer-events: none;
+}
+
+.waitlist__inner {
+  position: relative;
+  display: grid;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+.waitlist__heading {
+  max-width: 14ch;
+  font-size: var(--text-h2);
+  font-weight: var(--text-h2--font-weight);
+  line-height: var(--text-h2--line-height);
+  letter-spacing: var(--text-h2--letter-spacing);
+}
+
+.waitlist__body {
+  max-width: 40ch;
+  margin-top: 16px;
+  color: var(--color-muted);
+}
+
+.waitlist__form {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+}
+
+.waitlist__fields {
+  display: grid;
+  gap: 20px;
+}
+
+.waitlist__group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.waitlist__legend {
+  padding: 0;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.waitlist__hint {
+  margin-top: 4px;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.waitlist__chips {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.waitlist__chips--roles {
+  grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+}
+
+.chip {
+  position: relative;
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  padding: 10px 14px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-control);
+  background-color: var(--color-panel-2);
+  color: var(--color-text);
+  cursor: pointer;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  transition:
+    border-color var(--duration-fast) var(--ease-plint),
+    background-color var(--duration-fast) var(--ease-plint);
+}
+
+.chip:hover {
+  border-color: var(--color-line-strong);
+}
+
+.chip--selected {
+  border-color: var(--color-gold);
+  background-color: var(--color-gold-glow);
+}
+
+.chip:focus-within {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+.chip__input,
+.honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.waitlist__error {
+  color: var(--color-gold-hi);
+  font-size: 0.95rem;
+}
+
+.waitlist__error .interactive-link {
+  color: var(--color-gold-hi);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.waitlist__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.waitlist__privacy {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.waitlist__success {
+  display: flex;
+  min-height: 280px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 14px;
+}
+
+.waitlist__success:focus {
+  outline: none;
+}
+
+.waitlist__success-mark {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: var(--radius-control);
+  background-color: var(--color-gold);
+  color: var(--color-navy);
+  font-weight: 700;
+}
+
+.waitlist__success-heading {
+  font-size: var(--text-h3);
+  line-height: var(--text-h3--line-height);
+  letter-spacing: var(--text-h3--letter-spacing);
+}
+
+.waitlist__success-body {
+  max-width: 32ch;
+  color: var(--color-muted);
+}
+
+@media (min-width: 520px) {
+  .waitlist__fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .waitlist__chips {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .waitlist__chips--roles {
+    grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .waitlist__inner {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+
+  .waitlist__chips {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Keep the three roles on one row, after the two-column rule above. */
+  .waitlist__chips.waitlist__chips--roles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

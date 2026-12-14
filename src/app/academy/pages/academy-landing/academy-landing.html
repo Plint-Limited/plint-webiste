@@ -1,0 +1,30 @@
+<app-academy-hero />
+<app-academy-roadmap />
+<app-academy-categories />
+
+<section class="audience section-space" aria-labelledby="audience-heading">
+  <div class="container-site">
+    <app-section-heading
+      headingId="audience-heading"
+      [heading]="audience.heading"
+      [intro]="audience.intro"
+    />
+
+    <div class="audience__grid" plintReveal>
+      @for (group of audience.groups; track group.id) {
+        <div class="audience__item" plintRevealItem>
+          <h3 class="audience__title">{{ group.title }}</h3>
+          <p class="audience__body">{{ group.body }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<app-academy-waitlist />
+
+<div class="academy-closing">
+  <div class="container-site">
+    <p class="academy-closing__line" plintReveal>{{ closing }}</p>
+  </div>
+</div>

@@ -8,7 +8,7 @@ import {
   output,
   viewChildren,
 } from '@angular/core';
-import type { Layer, LayerId } from '../../content/layers';
+import type { StackLayer } from '../../content/layers';
 import { slabFaces, type SlabFaces } from '../slab-geometry';
 
 const CENTER_X = 210;
@@ -22,7 +22,7 @@ const COMPACT_VIEW_BOX = '10 185 400 380';
 
 let gradientCounter = 0;
 
-interface LayerVisual extends Layer {
+interface LayerVisual extends StackLayer {
   readonly faces: SlabFaces;
   readonly leaderStartX: number;
   readonly leaderY: number;
@@ -47,11 +47,11 @@ interface LayerVisual extends Layer {
   },
 })
 export class LayerStack {
-  readonly layers = input.required<readonly Layer[]>();
+  readonly layers = input.required<readonly StackLayer[]>();
   readonly label = input.required<string>();
   readonly activeIndex = model<number | null>(null);
   /** Several highlighted layers for a static stack. Takes priority over activeIndex. */
-  readonly highlighted = input<readonly LayerId[] | null>(null);
+  readonly highlighted = input<readonly string[] | null>(null);
   readonly interactive = input(true);
   readonly compact = input(false);
   /** Pointer position, -1 to 1. The hero throttles it with requestAnimationFrame. */

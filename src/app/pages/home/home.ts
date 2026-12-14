@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { AcademyTeaser } from './academy-teaser/academy-teaser';
 import { ClosingCta } from './closing-cta/closing-cta';
 import { Hero } from './hero/hero';
 import { ProcessSection } from './process-section/process-section';
@@ -17,6 +18,7 @@ import { WhyPlint } from './why-plint/why-plint';
     ServicesBento,
     ProcessSection,
     WhyPlint,
+    AcademyTeaser,
     SelectedWork,
     ClosingCta,
   ],

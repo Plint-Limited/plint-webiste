@@ -1,6 +1,10 @@
 <ng-template #content><ng-content /></ng-template>
 
-@if (href(); as link) {
+@if (nativeHref(); as anchor) {
+  <a [href]="anchor" [class]="classes()">
+    <ng-container [ngTemplateOutlet]="content" />
+  </a>
+} @else if (href(); as link) {
   <a [routerLink]="link" [fragment]="fragment() ?? undefined" [class]="classes()">
     <ng-container [ngTemplateOutlet]="content" />
   </a>
