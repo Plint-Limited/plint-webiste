@@ -60,24 +60,67 @@ The `/contact` form sends submissions to Web3Forms. Create an account for `info@
 
 Put the key in `web3formsKey` in `src/environments/environment.ts`; use the placeholder in `src/environments/environment.development.ts` for local work. Both files contain `YOUR_WEB3FORMS_ACCESS_KEY` as a placeholder. Do not commit a real key.
 
+Both forms use one delivery method, `ContactService.submitForm`, so the timeouts, error classes and cooldown behave the same on `/contact` and `/academy`.
+
+### Waitlist emails
+
+The Academy waitlist on `/academy` sends its signups through the same Web3Forms account as the contact form. No extra setup is needed for the default case: it uses `web3formsKey` and the emails land in the same inbox.
+
+**Send waitlist email to a different inbox.** Create a second form (and access key) in the Web3Forms dashboard for that inbox, then set it in both environment files:
+
+```ts
+web3formsWaitlistKey: 'your-second-key',
+```
+
+Leave `web3formsWaitlistKey` empty and the main `web3formsKey` is used. The key is public in the browser bundle, so restrict each key to `www.plintlimited.com` in the dashboard.
+
+**What the email looks like.** Subject: `New PLINT Academy waitlist signup`. Sender name: `PLINT Academy waitlist`. Reply goes to the visitor, because the visitor's address is in the `email` field. The email also carries `form_type: academy-waitlist`, `joining_as` (Learner, Instructor or Organisation), `interests` as one comma-separated line (`Not specified` when none were chosen), `phone` only when it was given, and a `message` summary such as `Waitlist signup. Joining as: Learner. Interests: Software and Web Development. Phone: +234…`. The honeypot field is always sent empty.
+
+**Test it.** Web3Forms rejects calls from an origin it does not know, so the test must come from the live domain with the browser. From a browser on `https://www.plintlimited.com/academy/`, open the console on that page and run:
+
+```js
+fetch('https://api.web3forms.com/submit', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+  body: JSON.stringify({
+    access_key: 'YOUR_ACCESS_KEY',
+    subject: 'New PLINT Academy waitlist signup (test)',
+    from_name: 'PLINT Academy waitlist',
+    name: 'Test signup',
+    email: 'info@plintlimited.com',
+    form_type: 'academy-waitlist',
+    joining_as: 'Learner',
+    interests: 'Not specified',
+    message: 'Waitlist signup. Test only.',
+    botcheck: '',
+  }),
+})
+  .then((r) => r.json())
+  .then(console.log);
+```
+
+A `curl` call from a server or from any other origin returns HTTP 403 (`This method is not allowed…`) or a CORS error, so it cannot be used to test delivery.
+
+**Auto-response to the visitor (optional).** `waitlistAutoResponse` in the environment files defaults to `false`. Web3Forms documents no request field for this feature: you switch it on in the form settings in the Web3Forms dashboard, it needs a paid plan, it only works on the production domain, and it needs an `email` field in the form, which the site always sends. When the flag is `true`, the app notes this in the development console. The default `false` changes nothing and delivery works without it.
+
 ## Edit content
 
 All copy and data live in `src/app/content/`, one file per subject. Components read from these files, so most changes need no template edit.
 
-| File              | What it holds                                          |
-| ----------------- | ------------------------------------------------------ |
-| `copy.ts`         | Home and shared section copy, headings and button text |
-| `services.ts`     | The five services and their detail pages               |
-| `layers.ts`       | The four stack layers, names and descriptions          |
-| `process.ts`      | The five process steps                                 |
-| `principles.ts`   | Guiding principles                                     |
-| `values.ts`       | Company values                                         |
-| `work.ts`         | Work examples                                          |
-| `toolkit.ts`      | The toolkit marquee                                    |
-| `privacy.ts`      | Privacy policy sections                                |
-| `terms.ts`        | Terms of use sections                                  |
-| `contact.config.ts` | Contact channels and form options                    |
-| `command-palette.ts` | Palette commands                                    |
+| File                 | What it holds                                          |
+| -------------------- | ------------------------------------------------------ |
+| `copy.ts`            | Home and shared section copy, headings and button text |
+| `services.ts`        | The five services and their detail pages               |
+| `layers.ts`          | The four stack layers, names and descriptions          |
+| `process.ts`         | The five process steps                                 |
+| `principles.ts`      | Guiding principles                                     |
+| `values.ts`          | Company values                                         |
+| `work.ts`            | Work examples                                          |
+| `toolkit.ts`         | The toolkit marquee                                    |
+| `privacy.ts`         | Privacy policy sections                                |
+| `terms.ts`           | Terms of use sections                                  |
+| `contact.config.ts`  | Contact channels and form options                      |
+| `command-palette.ts` | Palette commands                                       |
 
 Company details (name, RC number, email, website, slogan, registered address) are in `src/app/core/site.config.ts`. Set `registeredAddress` when the client provides it; the About and Contact pages show the postal address only when it is set.
 

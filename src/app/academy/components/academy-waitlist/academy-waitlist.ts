@@ -12,6 +12,7 @@ import {
   afterNextRender,
 } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { environment } from '../../../../environments/environment';
 import { ContactService } from '../../../core/contact.service';
 import { siteConfig } from '../../../core/site.config';
 import { Button } from '../../../shared/button/button';
@@ -21,6 +22,8 @@ import { academyCopy } from '../../content/academy';
 import { CourseCatalogue } from '../../data/course-catalogue';
 
 type WaitlistStatus = 'idle' | 'sending' | 'success' | 'error';
+
+const SIGNED_UP_STORAGE_KEY = 'plint-academy-waitlist-email';
 
 @Component({
   selector: 'app-academy-waitlist',
@@ -44,8 +47,13 @@ export class AcademyWaitlist {
   protected readonly interests = signal<readonly string[]>([]);
   protected readonly status = signal<WaitlistStatus>('idle');
   protected readonly liveMessage = signal('');
+  protected readonly cause = signal('');
   protected readonly isSending = computed(() => this.status() === 'sending');
+  protected readonly showCause = !environment.production;
   protected readonly successPanel = viewChild<ElementRef<HTMLElement>>('successPanel');
+  protected readonly mailtoHref = `mailto:${siteConfig.email}?subject=${encodeURIComponent(
+    academyCopy.waitlist.errorSubject,
+  )}`;
 
   protected readonly form = this.formBuilder.group({
     name: ['', Validators.required],
@@ -103,19 +111,27 @@ export class AcademyWaitlist {
     }
 
     const values = this.form.getRawValue();
-    const selected = this.interests();
+    const email = values.email.trim();
+
+    if (this.hasSignedUp(email)) {
+      this.status.set('success');
+      this.liveMessage.set(this.copy.duplicateNotice);
+      this.focusSuccess();
+      return;
+    }
 
     this.status.set('sending');
     this.liveMessage.set('');
+    this.cause.set('');
 
+    const selected = this.interests();
     const result = await this.contactService.submitWaitlist(
       {
         name: values.name.trim(),
-        email: values.email.trim(),
+        email,
         interests: this.categories
           .filter((category) => selected.includes(category.id))
-          .map((category) => category.name)
-          .join(', '),
+          .map((category) => category.name),
         role: values.role,
         phone: values.phone.trim(),
         botcheck: values.botcheck,
@@ -124,13 +140,40 @@ export class AcademyWaitlist {
     );
 
     if (result.success) {
+      this.rememberSignup(email);
       this.status.set('success');
       this.focusSuccess();
       return;
     }
 
+    this.cause.set(result.detail);
     this.status.set('error');
     this.liveMessage.set(`${this.copy.errorLead}${siteConfig.email}${this.copy.errorTail}`);
+  }
+
+  /** Reads the stored email. Storage can be blocked, so failures are ignored. */
+  private hasSignedUp(email: string): boolean {
+    if (!isPlatformBrowser(this.platformId)) {
+      return false;
+    }
+
+    try {
+      return window.localStorage.getItem(SIGNED_UP_STORAGE_KEY) === email.toLowerCase();
+    } catch {
+      return false;
+    }
+  }
+
+  private rememberSignup(email: string): void {
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
+
+    try {
+      window.localStorage.setItem(SIGNED_UP_STORAGE_KEY, email.toLowerCase());
+    } catch {
+      // Storage is unavailable; the form still works without the guard.
+    }
   }
 
   private focusFirst(ids: readonly string[]): void {

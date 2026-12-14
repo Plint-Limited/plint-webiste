@@ -140,6 +140,14 @@
   text-underline-offset: 3px;
 }
 
+/* Development only: the exact delivery cause, never shown in production. */
+.waitlist__cause {
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
 .waitlist__actions {
   display: flex;
   flex-direction: column;

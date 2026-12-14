@@ -138,9 +138,7 @@
             @if (status() === 'error') {
               <p class="waitlist__error">
                 {{ copy.errorLead
-                }}<a class="interactive-link" [href]="'mailto:' + siteConfig.email">{{
-                  siteConfig.email
-                }}</a
+                }}<a class="interactive-link" [href]="mailtoHref">{{ siteConfig.email }}</a
                 >{{ copy.errorMid
                 }}<a
                   class="interactive-link"
@@ -152,6 +150,10 @@
               </p>
             }
             <p class="sr-only" aria-live="polite">{{ liveMessage() }}</p>
+
+            @if (showCause && cause()) {
+              <p class="waitlist__cause">{{ copy.causeLabel }}: {{ cause() }}</p>
+            }
 
             <div class="waitlist__actions">
               <app-button type="submit" [disabled]="isSending()">

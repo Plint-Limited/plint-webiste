@@ -8,6 +8,7 @@
     "watch": "ng build --watch --configuration development",
     "lint": "ng lint",
     "typecheck": "tsc --noEmit -p tsconfig.app.json",
+    "test:e2e": "node tests/forms.e2e.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },

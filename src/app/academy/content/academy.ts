@@ -59,10 +59,13 @@ export interface WaitlistCopy {
   };
   readonly successLead: string;
   readonly successBody: string;
+  readonly duplicateNotice: string;
   readonly errorLead: string;
   readonly errorMid: string;
   readonly whatsappLabel: string;
   readonly errorTail: string;
+  readonly errorSubject: string;
+  readonly causeLabel: string;
 }
 
 export const academyCopy = {
@@ -151,7 +154,7 @@ export const academyCopy = {
     interestsHint: 'Choose any that apply. You can skip this.',
     roles: ['Learner', 'Instructor', 'Organisation'],
     submit: 'Join the waitlist',
-    sending: 'Joining…',
+    sending: 'Sending…',
     privacyNote: 'We only use your details to tell you about PLINT Academy.',
     errors: {
       name: 'Enter your full name.',
@@ -160,10 +163,13 @@ export const academyCopy = {
     },
     successLead: 'You are on the list.',
     successBody: 'We will email you when PLINT Academy opens.',
+    duplicateNotice: 'This email address is already on the list.',
     errorLead: 'Your details were not sent. Check your connection and try again, or email ',
     errorMid: ', or message us on ',
     whatsappLabel: 'WhatsApp',
     errorTail: '.',
+    errorSubject: 'Academy waitlist',
+    causeLabel: 'Delivery cause',
   } satisfies WaitlistCopy,
   closing:
     'PLINT Academy is a digital learning and technology development initiative by PLINT LIMITED.',
