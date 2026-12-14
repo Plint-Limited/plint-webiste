@@ -4,7 +4,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build && node scripts/create-404.mjs",
+    "build": "ng build && node scripts/create-404.mjs && node scripts/create-sitemap.mjs",
     "watch": "ng build --watch --configuration development",
     "lint": "ng lint",
     "typecheck": "tsc --noEmit -p tsconfig.app.json",

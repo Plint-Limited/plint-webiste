@@ -24,6 +24,23 @@
 }
 
 /*
+ * Metric-matched fallbacks. The web fonts replace Arial on first load, so the
+ * fallback is scaled to the width of the real face. Text keeps the same line
+ * breaks during the swap, which removes the layout shift on the hero.
+ */
+@font-face {
+  font-family: 'Manrope Fallback';
+  src: local('Arial');
+  size-adjust: 101.2%;
+}
+
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial');
+  size-adjust: 107.4%;
+}
+
+/*
  * The single token file. Every colour, type step, radius, spacing and layout
  * rule comes from here. Components use the generated Tailwind utilities or the
  * CSS custom properties below, never raw values.
@@ -51,9 +68,9 @@
   --color-white: #ffffff;
 
   /* Type families */
-  --font-display: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-body: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Manrope Variable', 'Manrope Fallback', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Inter Variable', 'Inter Fallback', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter Variable', 'Inter Fallback', ui-sans-serif, system-ui, sans-serif;
 
   /* Fluid type scale */
   --text-display: clamp(2.6rem, 5.4vw, 4.9rem);

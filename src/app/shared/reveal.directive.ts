@@ -1,13 +1,11 @@
 import { DestroyRef, Directive, ElementRef, afterNextRender, inject } from '@angular/core';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-let pluginRegistered = false;
+import { loadMotion, type MotionRuntime } from '../core/motion-runtime';
 
 /**
  * Reveals its host, or the children marked [plintRevealItem], once when they
  * enter the viewport. Nothing is hidden until js-anim is present, so the
  * prerendered page and reduced-motion users see the final state immediately.
+ * The motion library loads after the first paint.
  */
 @Directive({
   // The spec fixes this attribute name, outside the app prefix convention.
@@ -18,8 +16,10 @@ export class RevealDirective {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly destroyRef = inject(DestroyRef);
 
-  private trigger: ScrollTrigger | null = null;
+  private runtime: MotionRuntime | null = null;
+  private trigger: InstanceType<MotionRuntime['ScrollTrigger']> | null = null;
   private targets: HTMLElement[] = [];
+  private destroyed = false;
 
   constructor() {
     afterNextRender(() => this.setup());
@@ -39,31 +39,37 @@ export class RevealDirective {
       return;
     }
 
-    if (!pluginRegistered) {
-      gsap.registerPlugin(ScrollTrigger);
-      pluginRegistered = true;
-    }
-
     const element = this.host.nativeElement;
     const items = Array.from(element.querySelectorAll<HTMLElement>('[plintRevealItem]'));
     this.targets = items.length > 0 ? items : [element];
 
-    gsap.set(this.targets, { opacity: 0, y: 24 });
+    void loadMotion().then((runtime) => {
+      if (this.destroyed || this.targets.length === 0) {
+        return;
+      }
 
-    this.trigger = ScrollTrigger.create({
-      trigger: element,
-      start: 'top 85%',
-      once: true,
-      onEnter: () => this.play(),
+      this.runtime = runtime;
+      runtime.gsap.set(this.targets, { opacity: 0, y: 24 });
+
+      this.trigger = runtime.ScrollTrigger.create({
+        trigger: element,
+        start: 'top 85%',
+        once: true,
+        onEnter: () => this.play(),
+      });
+
+      if (this.trigger.isActive || this.trigger.progress > 0) {
+        this.play();
+      }
     });
   }
 
   private play(): void {
-    if (this.targets.length === 0) {
+    if (!this.runtime || this.targets.length === 0) {
       return;
     }
 
-    gsap.to(this.targets, {
+    this.runtime.gsap.to(this.targets, {
       opacity: 1,
       y: 0,
       duration: 0.7,
@@ -74,15 +80,17 @@ export class RevealDirective {
   }
 
   private teardown(): void {
+    this.destroyed = true;
     this.trigger?.kill();
     this.trigger = null;
 
-    if (this.targets.length === 0) {
+    if (!this.runtime || this.targets.length === 0) {
+      this.targets = [];
       return;
     }
 
-    gsap.killTweensOf(this.targets);
-    gsap.set(this.targets, { clearProps: 'opacity,transform' });
+    this.runtime.gsap.killTweensOf(this.targets);
+    this.runtime.gsap.set(this.targets, { clearProps: 'opacity,transform' });
     this.targets = [];
   }
 }

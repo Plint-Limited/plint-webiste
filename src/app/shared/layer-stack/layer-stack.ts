@@ -68,8 +68,6 @@ export class LayerStack {
     this.compact() ? COMPACT_VIEW_BOX : DESKTOP_VIEW_BOX,
   );
 
-  protected readonly aspectRatio = computed(() => (this.compact() ? '400 / 380' : '700 / 380'));
-
   protected readonly visuals = computed<readonly LayerVisual[]>(() =>
     this.layers().map((layer, index) => {
       const baseZ = index * STEP;

@@ -93,6 +93,12 @@
   border-top: 1px solid var(--color-line);
 }
 
+/* Room for a 44 px tap target without moving the paragraph lines. */
+.legal__paragraph .interactive-link {
+  margin-block: -12px;
+  padding-block: 12px;
+}
+
 .legal__contact .legal__heading {
   margin-top: 0;
 }

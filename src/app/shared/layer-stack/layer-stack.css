@@ -2,11 +2,17 @@
   display: block;
 }
 
+/*
+ * The box ratio comes from CSS, not the compact input, so the stack reserves
+ * its mobile height from the first paint. The viewBox swap only rescales the
+ * drawing inside a box that never changes size.
+ */
 .stack {
   position: relative;
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 700 / 380;
   overflow: visible;
 }
 
@@ -121,6 +127,10 @@
 }
 
 @media (max-width: 899px) {
+  .stack {
+    aspect-ratio: 400 / 380;
+  }
+
   .leader,
   .label {
     display: none;

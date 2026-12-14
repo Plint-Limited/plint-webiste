@@ -44,9 +44,17 @@
       }
     </div>
 
-    <div class="hero__caption" aria-live="polite" [style.opacity]="captionVisible() ? null : 0">
-      <h2 class="hero__caption-title">{{ activeLayer().name }}</h2>
-      <p class="hero__caption-body">{{ activeLayer().description }}</p>
+    <div class="hero__caption" aria-live="polite">
+      @for (layer of layers; track layer.id; let i = $index) {
+        <div
+          class="hero__caption-entry"
+          [class.hero__caption-entry--active]="activeIndex() === i"
+          [attr.aria-hidden]="activeIndex() === i ? null : 'true'"
+        >
+          <h2 class="hero__caption-title">{{ layer.name }}</h2>
+          <p class="hero__caption-body">{{ layer.description }}</p>
+        </div>
+      }
     </div>
   </div>
 </section>

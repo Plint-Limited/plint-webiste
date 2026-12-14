@@ -114,13 +114,31 @@
   background-color: var(--color-gold-hi);
 }
 
+/*
+ * Every caption shares one grid cell, so the box is as tall as the longest
+ * layer text. Changing the highlight never resizes the hero.
+ */
 .hero__caption {
   position: relative;
+  display: grid;
   max-width: 46ch;
-  min-height: 96px;
   margin-top: 8px;
   font-size: 1.0625rem;
   line-height: 1.65;
+}
+
+.hero__caption-entry {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 250ms var(--ease-plint),
+    visibility 0s linear 250ms;
+}
+
+.hero__caption-entry--active {
+  visibility: visible;
+  opacity: 1;
   transition: opacity 250ms var(--ease-plint);
 }
 
@@ -171,8 +189,17 @@
     padding: 36px var(--spacing-gutter) 56px;
   }
 
+  /* Two columns below 520 px keep the four chips on two steady rows. */
   .hero__chips {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (min-width: 520px) {
+    .hero__chips {
+      display: flex;
+      flex-wrap: wrap;
+    }
   }
 }
 

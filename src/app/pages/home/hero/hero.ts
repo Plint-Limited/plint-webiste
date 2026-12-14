@@ -3,8 +3,6 @@ import {
   Component,
   DestroyRef,
   afterNextRender,
-  computed,
-  effect,
   inject,
   signal,
 } from '@angular/core';
@@ -15,7 +13,6 @@ import { LayerStack } from '../../../shared/layer-stack/layer-stack';
 
 const INITIAL_HIGHLIGHT_DELAY = 1500;
 const CYCLE_DELAY = 3400;
-const CAPTION_FADE = 140;
 
 @Component({
   selector: 'app-hero',
@@ -36,8 +33,6 @@ export class Hero {
   protected readonly layers = layers;
 
   protected readonly activeIndex = signal<number | null>(null);
-  protected readonly activeLayer = computed(() => this.layers[this.activeIndex() ?? 0]);
-  protected readonly captionVisible = signal(true);
   protected readonly compact = signal(false);
   protected readonly motion = signal(false);
   protected readonly pointerOffset = signal(0);
@@ -46,19 +41,12 @@ export class Hero {
   private pointerDevice = false;
   private paused = false;
   private locked = false;
-  private firstCaption = true;
   private cycleTimer: ReturnType<typeof setInterval> | null = null;
   private initialTimer: ReturnType<typeof setTimeout> | null = null;
-  private captionTimer: ReturnType<typeof setTimeout> | null = null;
   private frame = 0;
   private compactQuery: MediaQueryList | null = null;
 
   constructor() {
-    effect(() => {
-      this.activeIndex();
-      this.fadeCaption();
-    });
-
     afterNextRender(() => this.start());
 
     this.destroyRef.onDestroy(() => this.stop());
@@ -99,26 +87,6 @@ export class Hero {
 
   protected onPointerLeave(): void {
     this.pointerOffset.set(0);
-  }
-
-  private fadeCaption(): void {
-    if (this.firstCaption) {
-      this.firstCaption = false;
-      return;
-    }
-
-    if (this.reducedMotion) {
-      this.captionVisible.set(true);
-      return;
-    }
-
-    this.captionVisible.set(false);
-
-    if (this.captionTimer) {
-      clearTimeout(this.captionTimer);
-    }
-
-    this.captionTimer = setTimeout(() => this.captionVisible.set(true), CAPTION_FADE);
   }
 
   private start(): void {
@@ -174,10 +142,6 @@ export class Hero {
 
     if (this.cycleTimer) {
       clearInterval(this.cycleTimer);
-    }
-
-    if (this.captionTimer) {
-      clearTimeout(this.captionTimer);
     }
 
     if (this.frame) {

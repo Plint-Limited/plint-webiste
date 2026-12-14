@@ -28,6 +28,13 @@
   padding: 0 18px;
 }
 
+/* Touch devices need a 44 px target; the header keeps 40 px with a mouse. */
+@media (pointer: coarse) {
+  .button--header {
+    min-height: 44px;
+  }
+}
+
 .button--primary {
   border-color: var(--color-gold);
   background-color: var(--color-gold);

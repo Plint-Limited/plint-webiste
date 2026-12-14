@@ -9,14 +9,11 @@ import {
   viewChild,
   viewChildren,
 } from '@angular/core';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { homeSections } from '../../../content/copy';
 import { processSteps } from '../../../content/process';
+import { loadMotion, type MotionRuntime } from '../../../core/motion-runtime';
 import { RevealDirective } from '../../../shared/reveal.directive';
 import { SectionHeading } from '../../../shared/section-heading/section-heading';
-
-let pluginRegistered = false;
 
 /**
  * Five steps on one scrubbed line. The line is horizontal on desktop and
@@ -45,7 +42,7 @@ export class ProcessSection {
   protected readonly activeStep = signal(-1);
   protected readonly live = signal(false);
 
-  private trigger: ScrollTrigger | null = null;
+  private trigger: InstanceType<MotionRuntime['ScrollTrigger']> | null = null;
   private fillElement: HTMLElement | null = null;
   private observer: ResizeObserver | null = null;
   private lineElement: HTMLElement | null = null;
@@ -75,28 +72,29 @@ export class ProcessSection {
       return;
     }
 
-    if (!pluginRegistered) {
-      gsap.registerPlugin(ScrollTrigger);
-      pluginRegistered = true;
-    }
-
     const fill = this.lineFill().nativeElement;
     this.fillElement = fill;
     fill.style.setProperty('--p', '0');
     this.live.set(true);
 
-    this.trigger = ScrollTrigger.create({
-      trigger: this.track().nativeElement,
-      start: 'top 78%',
-      end: 'bottom 55%',
-      scrub: true,
-      onUpdate: (self) => this.update(self.progress),
-      onRefresh: (self) => this.update(self.progress),
-      onLeave: () => this.update(1),
-      onLeaveBack: () => this.update(0),
-    });
+    void loadMotion().then((runtime) => {
+      if (this.destroyed) {
+        return;
+      }
 
-    this.update(this.trigger.progress);
+      this.trigger = runtime.ScrollTrigger.create({
+        trigger: this.track().nativeElement,
+        start: 'top 78%',
+        end: 'bottom 55%',
+        scrub: true,
+        onUpdate: (self) => this.update(self.progress),
+        onRefresh: (self) => this.update(self.progress),
+        onLeave: () => this.update(1),
+        onLeaveBack: () => this.update(0),
+      });
+
+      this.update(this.trigger.progress);
+    });
   }
 
   /**
