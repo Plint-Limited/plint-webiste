@@ -94,7 +94,7 @@ Not allowed: custom cursors, magnetic buttons, parallax backgrounds, tilt effect
 ## 5. Responsive requirements (mobile-first, mandatory)
 
 - Build mobile first. Test widths: 360, 390, 430, 768, 1024, 1280, 1440, 1920. No horizontal scroll at any width, ever.
-- Breakpoints: 520, 900, 1200. Header collapses to a menu button at 900 px (disclosure with `aria-expanded`, Esc closes, closes on link tap and on resize, focus returns to the button).
+- Breakpoints: 520, 900, 1200. The header collapses to a menu button at 960 px, because the five labels (with "About us") do not fit on one row at 900 px; the rest of the site keeps 900 px. The menu is a disclosure with `aria-expanded`, Esc closes, closes on link tap and on resize, focus returns to the button.
 - Use `100svh`, never `100vh`. Honour `env(safe-area-inset-*)` for the fixed/sticky header and the bottom of the page.
 - Touch targets at least 44 px. Every hover interaction has a tap and keyboard equivalent.
 - The hero stack adapts like the prototype: under 900 px its SVG labels and leader lines are hidden, the viewBox is cropped to the stack (`10 185 400 380`), and four chips under the stack select the layers.
@@ -106,7 +106,7 @@ Not allowed: custom cursors, magnetic buttons, parallax backgrounds, tilt effect
 
 Routes (all prerendered): `/`, `/services`, `/services/:slug`, `/academy`, `/about`, `/contact`, `/privacy`, `/terms`, and a 404. Each route sets its own title, description, canonical and Open Graph tags.
 
-**Header:** `PlintMark` left; links Services, Academy, How we work (anchors to `/#process`), About, Contact; right: "Start a project" (primary, 40 px). Sticky, transparent then solid with blur after 8 px of scroll. Active-route underline in gold. **Command palette** on Ctrl/Cmd+K and a visible "Search" button on desktop: jump to any page or service, accessible `dialog` with listbox semantics.
+**Header:** `PlintMark` left; links Services, Academy, How we work (anchors to `/#process`), About us, Contact; right: "Start a project" (primary, 40 px). Sticky, transparent then solid with blur after 8 px of scroll. Active-route underline in gold. **Command palette** on Ctrl/Cmd+K and a visible "Search" button on desktop: jump to any page or service, accessible `dialog` with listbox semantics.
 
 ### 6.1 Home (`/`)
 1. **Hero** (reference prototype). H1: "We build the foundations software runs on." Lede: "PLINT designs and engineers web, mobile and cloud software for organisations that need it to work on day one and keep working as they grow." CTAs: "Start a project" (to `/contact`) and "How we work" (to `#process`).
@@ -169,7 +169,7 @@ Each contact row is one link with an inline SVG icon, a label, the value and a c
 Every value comes from `site.config.ts`. No number or address is typed in a template.
 
 ### 6.5 Footer and global contact button
-Footer: `PlintMark` and wordmark, the slogan in tracked small caps, nav links (Home, Academy, About, Contact), service links, the three contact methods (WhatsApp, phone, email) as links, "© {year} PLINT LIMITED." and links to Privacy and Terms (routes). No RC number, no website link or text.
+Footer: `PlintMark` and wordmark, the slogan in tracked small caps, nav links (Home, Academy, About us, Contact), service links, the three contact methods (WhatsApp, phone, email) as links, "© {year} PLINT LIMITED." and links to Privacy and Terms (routes). No RC number, no website link or text.
 
 **Floating WhatsApp button** (app shell, every page):
 - Fixed bottom right, 20 px from the edges on mobile and 28 px on desktop, plus `env(safe-area-inset-bottom)` and `env(safe-area-inset-right)`. Above page content, below the mobile menu, command palette and dialogs. Hidden while the mobile menu or the palette is open.

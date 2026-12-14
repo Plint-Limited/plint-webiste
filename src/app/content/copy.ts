@@ -54,14 +54,14 @@ export const primaryNav: readonly NavItem[] = [
   { label: 'Services', path: '/services' },
   academyNav,
   howWeWorkAction,
-  { label: 'About', path: '/about' },
+  { label: 'About us', path: '/about' },
   { label: 'Contact', path: '/contact' },
 ];
 
 export const footerNav: readonly NavItem[] = [
   { label: 'Home', path: '/' },
   academyNav,
-  { label: 'About', path: '/about' },
+  { label: 'About us', path: '/about' },
   { label: 'Contact', path: '/contact' },
 ];
 

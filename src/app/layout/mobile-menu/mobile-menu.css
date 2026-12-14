@@ -110,7 +110,7 @@
   }
 }
 
-@media (min-width: 900px) {
+@media (min-width: 960px) {
   :host {
     display: none;
   }

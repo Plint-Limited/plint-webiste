@@ -118,7 +118,9 @@
   }
 }
 
-@media (max-width: 899px) {
+/* "About us" needs more room than a shorter label, so the desktop header
+   starts at 960 px. Below that the menu button takes over. */
+@media (max-width: 959px) {
   .site-nav,
   .search-trigger,
   .header-action {
